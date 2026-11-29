@@ -1,67 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.198.224.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795851413;
-	b=RQIyDE2tU3tg0GZwsluKkeh/n3nbOiiOPbMdfZppeey94HtKLrdF+eIxekcamumidxBa
-	 skYrbvIlUlvHt1qmGsQFucpPGayX+GQKJEA2YO96IoZbxJA9Oh/wj417CXngiDpLac24A
-	 yrY9pSmoInYdPwP27qTlDEJ5wvEbVXQwRKsV5+c/epfVrzx0Co8QGiY2fpOYhF/gBTVLT
-	 zpwavN0B3v/aPAg+zGGx5iwEWUILjuUaGt3jNRBwATyRcBGs9cL3HP0otDCOQNCtcKC4v
-	 CLkez9ifCgDT0U6yJkzepe2oQctqXUaus6CLSUVf5BKLHCoY6IFw+TW/JY0kF/D5vDg==
+	t=1795965005;
+	b=sIidSB9YhGnLeLswV5OsLvKH3ukNrsPBY6vu1IpTYk1+EmSKNEaP9wN/WrJJ10pn6DY5
+	 cORs1iQyNtfOLWx1Kpk+7KCZTDRBwfKFok80/+ZzzAiMSKpHhyu609TvOER5eSPQioMU1
+	 1rGysILQK8yLkwD513DbMeoY3haGaazuj71U8Xi8OZq7lvGXr0JllkZKGT/b41g9dOXGw
+	 kJiTMm7hrAhgtdlIGEwZQGH82JZ/S1lMvfh0hKIHX0dBd6KbIZesfcvUkp5agkSKHRMTd
+	 BIyXgTCtU2WhRURr6UqPpnSNXYQ9OLiyhZ7VpNwWTZ760wRY/+MXCCYjj4w7p9zGROw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795851413;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:MIME-Version:Content-Type:Date:From:To:Cc:Subject:
-	 Organization:In-Reply-To:References:Message-ID:X-Sender:User-Agent:
-	 X-Spam-Status:X-Spam-Checker-Version:Content-Transfer-Encoding:
-	 X-purgate-ID:X-purgate-type:X-purgate;
-	bh=a2IM2yRtMGBwveos7w0jxFJ914XYJxxYuz7Z+0YeLYw=;
-	b=Nh56Lzh0wvdsH+bF3SV6aWY+e8P4NNYHLyahE8sHFw6uuq2FtR3Ko+aihNsGXloOYw5z
-	 XaV35XA7m0lXP84z0U7Js/D5rxrtPbe7gZqDlD7w+6y+QbBfdqArFAZXsUheWxk+TOXt3
-	 r1KAJzH6S7ey5fEJm53Z5aR3CCaeZm52fIfiVq0A+4ahYjRcC9gx3owtaUXh4L1OfuHHz
-	 TqLoftGBUNU3qy6rVJvbhPD+CH6JhoLIAt4Sqr6/BkkcX2mUqc2pVz8crxsclpIvTTAje
-	 1XNaIEUlfeIR/8OMTyK0SDzX9dxgWzmNrNmUTNVgbj3IJTFljHyHSdmUCxpBYlb6VJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795965005;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=xj8hGaB+w5/HuYX2sEqctoaS1b6nV3KG3jd4EMvMqPU=;
+	b=lC3KjnxFtTk5f0mxrL7MTJAIhwUPMum+3GG8xIg/VuvoYQYFnu7WVjoDraVXPDyJQruX
+	 9A9XgVwxHmXPcV2uDl4efilVEEgT0JMM9DWbmJ8R0/FEKKwUfsrtQIlGWl8ydzwWKopBQ
+	 ZVymnJ+wS8G2aQzCfb3jVKV6qvpa8aIKMqm6XYgChBMk3WvzfDFAOXpVNFK+Vs6u/7sL1
+	 JXUu2NbxT5QL/AwEZQio3h1Rva6mobWq0bU/koyYxFJ6tqtEVSDLgicgv0nQyvg/jtXOP
+	 9wxu7MGUgNdGFS5Wog5wnsVNlek9sQIrDn7WEg6g7+xXCia9ZEBZ+ii2u11h1Ld1qgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=temperror header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=P1G2AQqc;
-	arc=none smtp.remote-ip=91.198.224.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [91.198.224.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQSA+1lI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97591606A31C;
-	Sat, 28 Nov 2026 07:36:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97591606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5CA606A323;
+	Sun, 29 Nov 2026 15:10:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=P1G2AQqc
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.92)
-	(envelope-from <prvs=68062c6ca6=ms@dev.tdt.de>)
-	id 1xXCz9-006Uj1-Mk; Sat, 28 Nov 2026 08:36:39 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.92)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xXCz8-000Om5-1j; Sat, 28 Nov 2026 08:36:38 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1795851397;
-	bh=a2IM2yRtMGBwveos7w0jxFJ914XYJxxYuz7Z+0YeLYw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=P1G2AQqcfQWW7X0nMwpFstuhYo5FmVrvfpB/2nROlREVB20qMZclr3ffh2DCEvaTK
-	 azXUACntLWhVLpHolxX/FbOh99kzgkzMwp5uljvkZvUYpEGt+0s5CwbGhLIvNwKaDz
-	 E5OrUexiqjCCfHtPIcLfJVOGs5DMs38zPzG8QhEF7YU6PxPchnCfajJeIlyqs2j7Tm
-	 VcL4xiKO9KM1Qrf/+h0ctcs8zMOhUHcP/VY+nnm7hE1VVsEx6WWSYsF+HlqEGxUwxl
-	 Zrn7N/p3/6voHZkvMS4IBr2IKdMJ2VMw+WFJwwtdRBe+bDFBoIXrOh/ZHMeYbriqxU
-	 kOaqvjmMqBVEw==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id 56C25240041;
-	Sat, 28 Nov 2026 08:36:37 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id 36DC3240036;
-	Sat, 28 Nov 2026 08:36:37 +0100 (CET)
-Received: from mail.dev.tdt.de (localhost [IPv6:::1])
-	by mail.dev.tdt.de (Postfix) with ESMTP id BEA7B2A7AE;
-	Sat, 28 Nov 2026 08:36:36 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQSA+1lI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D7F31F000C1;
+	Sun, 29 Nov 2026 15:10:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795965005;
+	bh=xj8hGaB+w5/HuYX2sEqctoaS1b6nV3KG3jd4EMvMqPU=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=RQSA+1lINyZ0wZ0eHkBvfd8PC4OzHdl7y3ys47wTfGq7pc1u32Qcj80J90tT+0QA7
+	 SO7cEV5OawU7i4cmjOYfVG9YJ6rvLpPJseNFZvHb3WcY6VVfTmV8H++MEdBiVb+iDj
+	 SKRedXDCT+m8MWPPWRUiv3BW+rKuYMija1Z3Y28oDyRdR89wlRSYZEBU52amr0InN7
+	 k8Kdj/702O1sApOsYEO3NdcUKRAKa+M+3qr0FRSWAlAA4ZXi5ZD8fbx957m0n80Ujm
+	 ItCsAFuOddR88nNz6BbwRd4ws9QQ7PNZj9H72f0CtK2/eancpPIWxr+gI++qVXHFgV
+	 rO0ezyfAp0Oug==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 34839392B1FB;
+	Sun, 29 Nov 2026 15:10:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-x25@vger.kernel.org
 List-Id: <linux-x25.vger.kernel.org>
 List-Post: <mailto:linux-x25@vger.kernel.org>
@@ -71,42 +53,46 @@ List-Unsubscribe: <mailto:linux-x25+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-x25+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 28 Nov 2026 08:36:36 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
-	linma@zju.edu.cn, duoming@zju.edu.cn, xiyuyang19@fudan.edu.cn,
-	tanxin.ctf@gmail.com, linux-x25@vger.kernel.org,
-	netdev@vger.kernel.org, ngocthang2710.1999@gmail.com,
-	847807867@qq.com, krystianmkaniewski@gmail.com,
-	syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com,
-	syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2 1/2] net/x25: don't call lock_sock() from softirq
- in x25_kill_by_neigh()
-Organization: TDT AG
-In-Reply-To: <179585053119.3135.1065383095936227619@kernel.org>
-References: <20261127-x25-kill-by-neigh-v2-1-c7cdcc9f1320@dev.tdt.de>
- <179585053119.3135.1065383095936227619@kernel.org>
-Message-ID: <2bc1bca886a970c1ed3da2eab7ff0709@dev.tdt.de>
-X-Sender: ms@dev.tdt.de
-User-Agent: Roundcube Webmail/1.3.17
-Content-Transfer-Encoding: quoted-printable
-X-purgate-ID: 151534::1795851398-51B09C46-661BD4AB/0/0
-X-purgate-type: clean
-X-purgate: clean
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net/x25: inherit the listening socket's security
+ label
+ on accept
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179596500400.2331421.4556531715783053824.git-patchwork-notify@kernel.org>
+Date: Sun, 29 Nov 2026 15:10:04 +0000
+References: <20261123-x25-v1-1-4432d3892f8b@gmail.com>
+In-Reply-To: <20261123-x25-v1-1-4432d3892f8b@gmail.com>
+To: Wong Steve <shyckless@gmail.com>
+Cc: davem@davemloft.net, kuba@kernel.org, ms@dev.tdt.de, edumazet@kernel.org,
+ pabeni@redhat.com, netdev@vger.kernel.org, linux-x25@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+ paul@paul-moore.com
 
-On Sat, 28 Nov 2026 08:22:11 +0100, netdev-bot wrote:
-> - [Medium] net/x25/af_x25.c: the patch adds `!test_bit(X25_KILL_FLAG,
->   ...)` to __x25_find_socket().
-> - [Medium] The X25_KILL_FLAG checks that the patch adds in x25_kick()
->   (net/x25/x25_out.c) and x25_write_internal() (net/x25/x25_subr.c) are=
-=E2=80=A6
+Hello:
 
-Both are valid. I'll send a v3 that clears X25_KILL_FLAG only after
-x25_disconnect() has reset the LCI, and that takes the socket spinlock
-around transmissions in process context and around the backlog
-processing, so that a flagged socket cannot send frames of the old call
-after the restart has been confirmed.
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Mon, 23 Nov 2026 00:31:20 +0000 you wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+> 
+> x25_make_new() creates the socket that accept() returns by copying
+> fields from the listening socket, but it never clones the listening
+> socket's LSM security state -- there is no security_sk_clone(osk, sk).
+> The accepted socket therefore keeps the security state that was newly
+> allocated for it in x25_alloc_socket(), instead of inheriting the
+> listening socket's security state.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] net/x25: inherit the listening socket's security label on accept
+    https://git.kernel.org/netdev/net/c/c972b41fe1a5
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
