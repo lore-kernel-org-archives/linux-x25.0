@@ -1,67 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.198.224.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132425;
-	b=O6OGGhA6ApxlO4B+S3x9A9QJgihug0RSWzg8cOC3bgQvBwMEaUveW0c6x4dXqbCj1xSo
-	 m4shWUJS+chUYfzSlftRxPqWpQys8tWDZfi7+neCPhXGjXH/qBsWMAFbE48uRxFEHPPnw
-	 SYzgZtBDpW8+XadgXqRROvKj4RgUlj6CKDEskhWShOAsM0gyjjV1DsnumXUqDv3lZEbHm
-	 emJkvxadrhLZQjk23k9KMsSANJCJfXVDZnv48+ZtRaDUcQF4+DRxONQNT2tz9QhBetE5Z
-	 3Ew7ED6iW/eilRS1gKs1ryn3EmKxrRd39dzMToOoSOjmc1iedU/gyPxlQMS0gpXhm4g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132425;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
-	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:X-purgate:
-	 X-purgate-ID:X-purgate-type;
-	bh=xpAx3h2mwU2j4GW9dIxz7pSCRRBdLRl9X46ZL4Vfgkg=;
-	b=mD4uRYuhKdfbaeCjS37cwEcDNxgjBeT3No8EphyvKzbEXUbhMEnN8CQ1xgnw+owhPQXc
-	 1Mqso9GBGUEUSic4m8Myc0qvvOKasJ2smCi8BNcUxD5iOukwfEigSc0pQPLFufSD9jklk
-	 HGgk5KDE8B2RE42Vsl43gijy6j2g83L5QROGeK46qOBJDAtBr1HikHqRGXQ2ys0o356kV
-	 Y+rYTwl32zvswZc8nWVYwmkcUN6ZO5ScjcR3eJTY6ooMCISW8USjj4fm+4m6d5pL0ref7
-	 WMl5kQZVAlQNPo+IbcetX6gj9o7judbL0dw6n3LG6iKANHRuDgLMrV6Q/2iygUrJZ1g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=resw9CDc;
-	arc=none smtp.remote-ip=91.198.224.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [91.198.224.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796145508;
+	b=oa6pd0rWrIts0CcUo3rheAKORXXcLvofvknDweJ6y4cDF0Kn2Mwue+Ovb0ZU7007HD29
+	 be/mpYI0Ny7OgF8UFFxgQyRt0HbKBzn/IE6PGkl8x/tAqeGyr7GdWDwnF42fe1eS8ZjSe
+	 z4tk41pHQ+wDwZYQhImif8uodSQwKD6zsuWHeZdG+XBW0TWRmoe9bws2J+v/rlAPaiMwf
+	 Zkq15AVArJDI9dhc0o7iplcmRKNkVqmKf+zFeD99V0zOpvbZSBnNh2zZfTynYKx+aTRXu
+	 hswNiPYwwIct0XAvzd/ZN1mIRWtqGK48CyfkQZ0ECFn8HdwMaWwchcpNb0vOUXiyRMg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145508;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=UgsUGPCuy0vYryiHZ1zA+dhdbkb7HQaMBVOUWtv3RHc=;
+	b=BLLh1rxp41FvSQydceYaBLpKo0yIkcC+ePc+G7/GySI8ZRG4D0o6Itxf+98y3VWo1Cn6
+	 DhbS6Lux5V3XtftsHjBOEhwY/ReCVJThIt1MAaOcq8whm07KFzzN2DQjl4aHH4r9qHkKf
+	 dNEPoDmG3zONt2a5QEd9rpnKUhHFIj5PiDVnlcpb5VQAsfOCu6QV2NjiFDquHEZDK9p+K
+	 jzso6s/SQgmw9SbmfR2TwXU0prEpu3i+bX9Fn3fWPtlEv7S34JgaPPJFhD0Bpq+nP0+CY
+	 f5uzydfGsqSgIEneAkQaqvlcmQC9XVCVpW9vsgVpBP91L7cdvWxGrVMoBbl0Dv4ijzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bseoetwk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8318606A33C;
-	Tue,  1 Dec 2026 13:40:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8318606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9633D606A31A;
+	Tue,  1 Dec 2026 17:18:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=resw9CDc
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.92)
-	(envelope-from <prvs=6809d4f748=ms@dev.tdt.de>)
-	id 1xYO5l-004WBE-2l; Tue, 01 Dec 2026 14:40:21 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.92)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xYO5k-002lbQ-Ac; Tue, 01 Dec 2026 14:40:20 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1796132419;
-	bh=xpAx3h2mwU2j4GW9dIxz7pSCRRBdLRl9X46ZL4Vfgkg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=resw9CDc+y10HXDVQM69yNh9Q/mGHYAfTBNBrdjdCuqrDKOPQ+ATLxNzJAIf2Fjyw
-	 8K0c0JlFxjDy6TawcIkSAW9jJ9BFncBK2omgq10X6C43J0tUofI89CmNAlhLXwK3mN
-	 hOeqFKxe3PcCh0672u2Oq2eUxzwy55JxFbPsZYc6MidgM/czD0vRemCCz6j8Tp+goE
-	 KcsryiwVpc5Gdfm6oz6z0TEqj4nHjrdVNdrZM6be4NB5U9iE4KRtFDmGVQBs5eJc62
-	 3vW+PS1LtLHVyB2cPb6QwiHO+cvR/eILw3eXSLgmGRSjZbGcQuGADGasFTKn+rqzea
-	 ZwUzDm/SK04Zw==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id B6ABE240042;
-	Tue,  1 Dec 2026 14:40:19 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id A5593240040;
-	Tue,  1 Dec 2026 14:40:19 +0100 (CET)
-Received: from mail.dev.tdt.de (localhost [IPv6:::1])
-	by mail.dev.tdt.de (Postfix) with ESMTP id 72C3A2B3A5;
-	Tue,  1 Dec 2026 14:40:19 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bseoetwk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796145508;
+	b=vLY0Sc56daz4Y6c1J7hWIR9aDW6IrSAyeKqb8nIm0rBNH1rszMvgJ62Skq5+ZPLCq1DT
+	 LAQBwNSa+47JS1EdO/PpTiskwa1/WUV6XrFUjcjWxvK0LWiQRGGe2TzAefXRNcIpaMIEV
+	 VgStKTGp9dalXD3eVhjfbUGkEVO7LURFZjqhYPCRzQ0f/khe17jP7Sy1DLorS+MfBNaX2
+	 M+0rKiXcucehFo0Metytt1eP2THaqYjnjJ+HZBhrXpW44bFXZmzxfTxY6W36c0UD8PlVN
+	 QZ+xfybUPzVCehRWXPDpFUWKHS97vIxv2D7pkf5NiJDQWcJ3dwn0tP6oUBJX6pGVmMQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796145508;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=UgsUGPCuy0vYryiHZ1zA+dhdbkb7HQaMBVOUWtv3RHc=;
+	b=JQdf4CZic9nfPgEEqUsk9qrpoXAIUJGlpN3XDtdjirGCv8EBtkvu0wzOzpxRrUeMvCB+
+	 YKRMBxLT20ro9p2qG9eje0wGi4nb4U8G8OzRCmgQan7C2wYr2+4Sz2XAZRI1o2Z/zyCLd
+	 gOdocJhnv2DCKxG7ZRYBscTQ3VLC8t8u92Y8blIDFrHT8l7STRHbyvbIYTwoMFfrLOnmu
+	 NqG7wrumxM3fgd3JffEEcJ79PnvbdxYLQyzlH9C+/inb3VDSBm0FOgcOsRNQv7M74jkMU
+	 bT59yo+6QyBzWBq4gS13A8pj0o9QVIJz5M7dCZP+NZZKQVtH0CSaHjSSw1L/GWvU6Iw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4D5C11F00899;
+	Tue,  1 Dec 2026 17:18:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796145508;
+	bh=UgsUGPCuy0vYryiHZ1zA+dhdbkb7HQaMBVOUWtv3RHc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BseoetwkrmVpTNgfB6HL1F+ygUkTdfmTZiOmqyMF5aZFti/0b7OJhfN4+UG/N5lPW
+	 YAMV6OG7SuDP4TO794IC+Vub7USn+wQoN+0RdZyn3as2AG404VrobzCoR9qZPYQxIG
+	 4w2hur7ArpVmsyBEdERxqLHzqFZJhY+ohht96EL+U6mKbpGKaECRlEy/vHHOQV8qYf
+	 gHkgr+L2KLzouV9SFreoUdDVy0hcnujHAASzFiUlDtPKTIQsfDmpTIICB48KQe13/Q
+	 6nQ3afZC+cZAG/eAZsCLst301z6wurdb47khq9TSXR/xRuGdNccCc1OkQNWxch4bpE
+	 zlh0jGmIkFLbg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CA38C4EEE1;
+	Tue,  1 Dec 2026 17:18:22 +0000 (UTC)
+From: Yu Gao via B4 Relay <devnull+SuperSkidder.qq.com@kernel.org>
+Subject: [PATCH net v3 0/3] net: lapb: don't call the driver with LAPB
+ locks held
+Date: Wed, 02 Dec 2026 01:18:15 +0800
+Message-Id: <20261202-lapb-unlock-v3-v3-0-65b6ce65141b@qq.com>
 X-Mailing-List: linux-x25@vger.kernel.org
 List-Id: <linux-x25.vger.kernel.org>
 List-Post: <mailto:linux-x25@vger.kernel.org>
@@ -71,49 +84,76 @@ List-Unsubscribe: <mailto:linux-x25+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-x25+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Date: Tue, 1 Dec 2026 14:40:19 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-To: SuperSkidder@qq.com
-Cc: netdev@vger.kernel.org,
-	syzbot+8328573e4d0514392471@syzkaller.appspotmail.com,
-	edumazet@kernel.org, horms@kernel.org, linux-x25@vger.kernel.org,
-	pabeni@redhat.com, davem@davemloft.net, kuba@kernel.org,
-	andrew+netdev@lunn.ch, hdanton@sina.com, willemb@google.com,
-	xie.he.0141@gmail.com,
-	syzbot+059a2795ad4cff2a2695@syzkaller.appspotmail.com,
-	netdev-bot+sashiko@kernel.org
-Subject: Re: [PATCH net v2 2/2] net: lapb: transmit frames outside the
- protocol lock
-Organization: TDT AG
-In-Reply-To: <179612987367.3146.17593233623166891863@kernel.org>
-References: <tencent_13BADC934C9BDBCE7D204DEAA2DC1D403705@qq.com>
- <179612987367.3146.17593233623166891863@kernel.org>
-Message-ID: <f410efd2445c8073998972436082f102@dev.tdt.de>
-X-Sender: ms@dev.tdt.de
-User-Agent: Roundcube Webmail/1.3.17
-X-purgate: clean
-X-purgate-ID: 151534::1796132420-CCF6CE18-EF0415C6/0/0
-X-purgate-type: clean
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMwQ6CMBBEf4Xs2U2gjQT9FeOhLYtUcSG7hZgQ/
+ t1WL5O8yczbQUkiKVyrHYS2qHHmDPZUQRgdPwhjnxlMbdomB05u8bjyNIcXbhab1vZDdznXxne
+ QT4vQED8/4Q2YEtz/pa7+SSEVVZl5p4ReHIexVG+niQSO4wvRhNz3kAAAAA==
+X-Change-ID: 20261202-lapb-unlock-v3-163df89502b8
+To: Martin Schiller <ms@dev.tdt.de>, netdev@vger.kernel.org
+Cc: Hillf Danton <hdanton@sina.com>, 
+ "David S. Miller" <davem@davemloft.net>, Simon Horman <horms@kernel.org>, 
+ Xie He <xie.he.0141@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ Eric Dumazet <edumazet@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Willem de Bruijn <willemb@google.com>, 
+ syzbot+8328573e4d0514392471@syzkaller.appspotmail.com, 
+ linux-doc@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, linux-x25@vger.kernel.org, 
+ syzbot+059a2795ad4cff2a2695@syzkaller.appspotmail.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796145501; l=1840;
+ i=SuperSkidder@qq.com; s=20261125; h=from:subject:message-id;
+ bh=inLjHHJd/iLkHv67GqEdQbuicgWBvDTPNq696yANwxA=;
+ b=ouXyNeH3gvJxcqWH2Rmf1MX0HzezGKPdnu3PKjhufLd+WFNGZjIXgKSmPNk2REiw7kj1Y0IhZ
+ wDN+j5Hyuv5DQyu31t8g12Ug409UrPDxqOVbBiO81xVBztzRAhNHZgY
+X-Developer-Key: i=SuperSkidder@qq.com; a=ed25519;
+ pk=HtDU+fHDhp/b7yb+opRFNaSEtNxybJRlJ2dM9BnxMwU=
+X-Endpoint-Received: by B4 Relay for SuperSkidder@qq.com/20261125 with
+ auth_id=1634
+X-Original-From: Yu Gao <SuperSkidder@qq.com>
+Reply-To: SuperSkidder@qq.com
 
-On Tue, 01 Dec 2026 13:57:53 +0100, netdev-bot wrote:
-> - [Medium] The patch adds lapb->tx_queue, a transmit FIFO with no length
->   limit, and drains it in a loop with no quota.
+syzbot reports two lock cycles between LAPB and lapbeth. LAPB calls
+the driver's transmit callback with lapb->lock held, and a lapbeth
+device on a tunnel that routes back into a lapbeth device re-enters
+LAPB from there.
 
-I agree, and I'd like to see this one addressed in a v3: the drain
-should stop after a budget and reschedule itself, and tx_queue should
-get a limit. Before this patch, each producer paid for its own
-dev_queue_xmit(), and the lower device's qdisc bounded the backlog.
-The three Low points look valid to me as well.
+Patch 1 stops lapb_unregister() from holding lapb_list_lock while it
+waits, patch 2 bounds lapbeth's receive queue, and patch 3 sends
+frames after lapb->lock is dropped.
 
-Apart from that, the direction looks right, and with the series on top
-of the pending x25_kill_by_neigh() fix, an X.25 end-to-end test over two
-lapbether devices on a veth pair passes with lockdep and without
-warnings, including "ip link set lapb0 down".
+v3:
+- cap the TX FIFO and limit each drain (Sashiko, Martin)
+- add patch 2: lapbeth's rx_queue has no limit; with only patch 3
+  applied, a SABM/DISC flood grew slab by about 200 MB in 150 s
+- fix the schedule_tx() wording and document the new API (Sashiko)
+- add __releases() to the lapb_tx_unlock() prototype (Sashiko)
+- Link to v2: https://lore.kernel.org/all/tencent_3E0B7A77095DABF2713232EE51F7A334BF07@qq.com/
+  (patches: https://lore.kernel.org/all/tencent_BFB53B9AEE4AF90B99337798FB43DACAC506@qq.com/)
 
-For v3: the cover letter and the patches were again not threaded
-together, as the mail server replaces the Message-IDs. Sending through
-b4's web submission endpoint avoids that.
+v2:
+- fix the lock order in LAPB instead of lapbeth (Willem)
+- Link to v1: https://lore.kernel.org/all/tencent_AD34C10B65771ADD86725F3221EE31778507@qq.com/
 
-pw-bot: changes-requested
+---
+Yu Gao (3):
+      net: lapb: drop lapb_list_lock before waiting for users
+      net: lapbether: bound the receive queue
+      net: lapb: transmit frames outside the protocol lock
+
+ Documentation/networking/lapb-module.rst |  31 ++++++++
+ drivers/net/wan/lapbether.c              |  26 ++++++
+ include/linux/lapb.h                     |   8 ++
+ include/net/lapb.h                       |  13 +++
+ net/lapb/lapb_iface.c                    | 131 +++++++++++++++++++++++++++----
+ net/lapb/lapb_timer.c                    |   4 +-
+ 6 files changed, 194 insertions(+), 19 deletions(-)
+---
+base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+change-id: 20261202-lapb-unlock-v3-163df89502b8
+
+Best regards,
+--  
+Yu Gao <SuperSkidder@qq.com>
+
+
