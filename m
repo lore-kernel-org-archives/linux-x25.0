@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796145512;
-	b=tb2gGmm6WkLvQlpboVkY/xx+kvAf341xmyD7qzxDuXe68q7yOkJ7Pcl7l7zj+CJgHtE3
-	 lPyFYzb7ZAhAYiGCDEoBFfeUIPxK9ZSOnnbeTNNoCOjv0A28oMK5D+a4w/jHr8dVjSSpx
-	 RmJ89Dr4d00JJ7SWbiayTpJRjYL2SDgC4cBm98jKj6ZKPO6zHtD494LQlGbTTYxjDdAJs
-	 w0KzrUNWtPW/811xFVpBYGtP9XG4iosRoaznQBkHjOaislLCNjGIpRUHTGorolB1Nm87g
-	 Syl13rlS7x85wwvhucDCyiNjHB5Wpao2MtM9Ii3+R6Tuskx+qUkUYEke/Q0ICL1a1dA==
+	t=1796145515;
+	b=cojrcn0ZtznqaJopjXMbe7qE0ETq7qcRj63HR0OSivqfAMIhuTBTwaE48OzZMSQ1+JN+
+	 aXBjPlf5HC9sm+37xEA5jC62RmTAb6DJd8N2axpY/+glPZLSapTVtwMKbFRf641GbbzOn
+	 jW0tvYuVrGXGrRLiHqtVHd/qjwgALmcVSgJ5XibbSsCAarbnovAZXVRT6BlJFErthpW5R
+	 YTIc50I5VtGRlhfRLMb0UWG38jtdk8iZKMHljGNq45sioN8sSeWpvYQtwI3K6jnDfyAec
+	 pY/jsbD68Krwr25QYMzRYYYhRJ5uveak9iWZTg3Iy1mLXT/kbNVWB/fxf4P5NJurd4g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145515;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dsBK/hT6qT6nqBrwSMCxjVX84bKETvJv30Sv19HhhKo=;
-	b=PsKlIFBOoBixFo4laTIjEJuNYqrE+n4RDT+TrbZIJbvrRk4aAQ1hRNo9VbG9lUotXMWn
-	 CTtN0c5fAxY3uodGuCuq9fOfgS0raqb+h7r1zuhrUDrShYHKtdgF18G4NnrFfVNP9/zsh
-	 jp51takW7phix4YAZk2ZZkqvXMvQ5E3H8lIVdDXZEIehXYdufuuADgaALpA7a0R1KhS80
-	 hAHjqzu411czt3tff67lp/GRsc8rDcYGTm3yuc/letxSG6XxhhW3696FlkERK3PcJ5nD/
-	 IpG8gRz5UntQAYbtnHfej+NlUGJQzaliwnaXu5jieGZ7NUulsE9SQ595BT4tkPIK/cA==
+	bh=0adImC/Zs/HfEDrd3DBat4wB6pyqSB4GiD15pX+rcoI=;
+	b=rHUxDB/7pjhjaMA1DtbxZhJR6A6eV6fes2bv66ErTnS8i2ReX2lMo6hVFgygI+oPL16Z
+	 O2gNqGUTT+3e3BbSm4s3GiDISIpCFwHM0QkhfE2dahLzumuXjimik77GKfePf6MhTDQ5Q
+	 nhsggkOo+mTx6VbV9lcdPaFGqzGNAimvgBP1rFm94VWE4vmA0t6qNQsXwBA+044qFKfn7
+	 +pwqEKs3ANunXA3q8PK2cgnzr3idoSa2sKSqMfTr55xu+MXvWeKQh/hyMQXp+svAJ6SEz
+	 S7H/TOtOqcIEi8kGUFhRQpcniBiX/T4kkhxrihvrz2Ur+f+sU75mQos7jkyWzsZPVZw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxLitFed;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktLqtlGy;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5500F606A320;
-	Tue,  1 Dec 2026 17:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67695606A31A;
+	Tue,  1 Dec 2026 17:18:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxLitFed
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktLqtlGy
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796145511;
-	b=PDWOSfPWUDbTnKj0dEPjLQzTDnLLB4rSLDAHucmq96Bae2OzsETcVs+WE5GedsiZJCDF
-	 Ho9oqmhYgIDehY8KDFdsjvvuGSgO3j7TXxQN4IdZcql3pQnMtBYHvQTAgmkeNymokHbaJ
-	 er+gJiEFR2uW0tlu1N+VT8l9OnxDWCJrevBFLE/6EIhsdS7UFbw7hnc+wGm5+Eh6o8GF0
-	 hf+b1L45tfUUP6z9t1BjNjxjcunT6J+8ZPA1+tdf/eGlBwMKsZnVn3/3xJ26L5Dw60lTr
-	 yksGKLTJrNbPhRnUIQX61ZRnVaz8e/w/+IdfFoLmerPIGtJQqOUjKC2x/4COaVodMnA==
+	t=1796145514;
+	b=07M141JYLYIIr/Yf3/4gh2559DGOPxwxFrsiKk3028u4ke5HnJv3vcusi0O4wOZqyTN5
+	 HfsfZu+FeHuPT63ajG3AScdqHSPbWPHA7rLF5hbrcSz2X/l3HbVKiu8fJefdmWkwMdfPY
+	 NHlX8zZMURrN1eDLoyXwa8vXQ3GnAnXKsar/jKjXK/eSyUsi9k6kqJX7twGcSZnz86mfG
+	 LhN5ZxBIlbNOnRffRod558cRzjstjVBg0nj0nsFQNf6kNEB1+SzGNkTdQU8N4bnUcDz6N
+	 RUqnvxk5wxkh6QVB2ID1pNnC9Q/A0XyLxwRI6vPkYfYFCVqPdFBgHtx5ucFF3cLtZiQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796145511;
+	c=relaxed/relaxed; t=1796145514;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dsBK/hT6qT6nqBrwSMCxjVX84bKETvJv30Sv19HhhKo=;
-	b=gfXLL2Uqdle2RpMJDMg4MStNXHTOlHKaxEHI9UbwVSnfcz+hE2UbuwDtyX/7YGie0yhU
-	 7qsGTtC8RtEZfapnnx2PnothFKgy7Wj2wsb5SU45xfWsZz9vX145luJGwGQJLK5PfUpsa
-	 3cjkm5JR5cLCJ3RUAUOjwoS0f1RuU82P8jom9sdvNGdxwQOObJbq1VeqaTUak/F9T/dkp
-	 s48wBRH0d3RZJ3zzbgEjRCNt7tHeaIDW2h8C81/BvxKjV+4crtkNcNERL3uXde+0cRMt1
-	 QLEPTHFohB0DqlMtT/fjt/XwpszY1hv1O2oF/PPD8rMW2bPVsHULit+Dyr/4JiN8vcw==
+	bh=0adImC/Zs/HfEDrd3DBat4wB6pyqSB4GiD15pX+rcoI=;
+	b=XZmuWowGiilus40IlZrHp3I7VGI2M0Y4G68apVSekTdFHUQKMSSCbCwThH19zksnxdfl
+	 keiWtKrQ8hiI2s5r0tDaeLdKpK2QiuQZEhnUYr5LOBuV0qqmS+FVhozhZxaVV+L0DAaHX
+	 tIHnW7MI5GcGEo0ntdhkgRHHCiyrty28SkWXs9QJZjuXc55PuxPIZdOOImGpUSQiUb2S8
+	 WOTSHnFzs+ZqOkRVvBGRoCnMOkgv1qYFvZQYyNH3cCEo2sTNtjpEDn93mbm7nbMiuZ8EE
+	 l9GGtIop9taQ2rgqAPrCaUhKGvDET4fIsDT08jlp7dpe/IlAs/bpv61wEA4UTvcMW7Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 268E41F000C1;
+	by smtp.kernel.org (Postfix) with ESMTPS id 0533F1F00897;
 	Tue,  1 Dec 2026 17:18:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796145511;
-	bh=dsBK/hT6qT6nqBrwSMCxjVX84bKETvJv30Sv19HhhKo=;
+	s=k20260515; t=1796145514;
+	bh=0adImC/Zs/HfEDrd3DBat4wB6pyqSB4GiD15pX+rcoI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QxLitFedRPH8Joa/zRycfQp4MxHOCiUycdUxiJFMAENKqu6mUQDYxnGmo9wpCqNRQ
-	 Ptkr4oDyFquPNPxgJvG4rCHkp9GTkh3mZfFTrfhAkyUAw83AY0drPFD4xfKRfoNpZj
-	 eUWnC9fd2hvWGYkwjYxJBnG5PFMknEGK9TR4H9SG4z20jj+rCn6Rpm5xYFu/lHL5eD
-	 JW5CM5X5QtuHJn+e2PiZDppRNbbDxCR/v8RIHMC1+4QFNYc6Mi0gCdWLQw8xDIXAg2
-	 6z/+hIiLnx2LNT4ooMuP1QPmcn+4ZNf8PDFp2CyGyWZpQ89a228YnIJ9zeBNaxij6P
-	 s0uROVGfDv5Kw==
+	b=ktLqtlGy6QXfGSlVXxI3YgaBMPFAKYFXHjyELozZI1jz0gL/mQCpZkGXceBOvFRE9
+	 xUKcfn10xrwWrxauxaqcaAsR0nHElFbEoeDmqUGNW0DQT1/7a6Cy/k2VyvGjulCAlO
+	 t4OMsqKs/0LQyS02ZvGYmiz17ccmrPeRVyGCZHnqlnvzz8g4h8B8KAWsvrETSOM4y7
+	 Y2ctVV/R6rs0Kw0v1Rk6fa+9f6MPjsuFT+PXICsB6Ta1m6iphZRp8wUB6uQBM/okzR
+	 62yhc01egZKNmW8Fj1qmgSKGbfUHgwcgmQggbz+VGdKXjdOY2BEGYAT+STXjDMNCt2
+	 OghRlJWf0DkiA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A5C814EEE5;
+	by lkml.kernel.org (Postfix) with ESMTP id 842264EECB;
 	Tue,  1 Dec 2026 17:18:23 +0000 (UTC)
 From: Yu Gao via B4 Relay <devnull+SuperSkidder.qq.com@kernel.org>
-Date: Wed, 02 Dec 2026 01:18:17 +0800
-Subject: [PATCH net v3 2/3] net: lapbether: bound the receive queue
+Date: Wed, 02 Dec 2026 01:18:16 +0800
+Subject: [PATCH net v3 1/3] net: lapb: drop lapb_list_lock before waiting
+ for users
 X-Mailing-List: linux-x25@vger.kernel.org
 List-Id: <linux-x25.vger.kernel.org>
 List-Post: <mailto:linux-x25@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-x25+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-lapb-unlock-v3-v3-2-65b6ce65141b@qq.com>
+Message-Id: <20261202-lapb-unlock-v3-v3-1-65b6ce65141b@qq.com>
 References: <20261202-lapb-unlock-v3-v3-0-65b6ce65141b@qq.com>
 In-Reply-To: <20261202-lapb-unlock-v3-v3-0-65b6ce65141b@qq.com>
 To: Martin Schiller <ms@dev.tdt.de>, netdev@vger.kernel.org
@@ -97,11 +98,11 @@ Cc: Hillf Danton <hdanton@sina.com>,
  Paolo Abeni <pabeni@redhat.com>, linux-x25@vger.kernel.org, 
  syzbot+059a2795ad4cff2a2695@syzkaller.appspotmail.com
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796145501; l=2021;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796145501; l=1704;
  i=SuperSkidder@qq.com; s=20261125; h=from:subject:message-id;
- bh=7XmQEfykwsqaZDHi9fsBVhsMV8OOY1zXSj3RY2ZcqQ0=;
- b=UydGWL3/w+EnMsA+7laXFEFnHA/SLORCXrxAFAIhT0nHPe4wnRCpKxHmpWNUmsIfrCWAXj9Nu
- iWN3U6SljpvCF+5u1YxnT4iUOAX+eXpHg8UJUI7X3hq4sgGT0C3KnMF
+ bh=J8JVzgbrLLggobhJ7LqnQGAK3PR2Ae6Z2YOD0Ip9b7U=;
+ b=zlyvuW6azYYO8DLsfIDHKVsywaeWg7zw9LfllAcP2jS2QiDNv40dlzHIsVAOhuHXShWNu0D30
+ VXkmRS9gWDvC3Np5TwgMwQEwIUhx+7kr2NMiVNgadJ8jMIpbmHP7puJ
 X-Developer-Key: i=SuperSkidder@qq.com; a=ed25519;
  pk=HtDU+fHDhp/b7yb+opRFNaSEtNxybJRlJ2dM9BnxMwU=
 X-Endpoint-Received: by B4 Relay for SuperSkidder@qq.com/20261125 with
@@ -112,61 +113,58 @@ Content-Transfer-Encoding: 7bit
 
 From: Yu Gao <SuperSkidder@qq.com>
 
-lapbeth queues LAPB's indications on rx_queue and passes them up from
-its NAPI poll. Nothing limits that queue, so it grows when a peer
-makes LAPB produce indications faster than the poll delivers them.
-The transmit change later in this series makes that easier to hit.
+lapb_unregister() sleeps in usleep_range() under
+write_lock_bh(&lapb_list_lock) while waiting for other users of the
+control block, and then takes lapb->lock under that lock, which adds
 
-Drop received frames in lapbeth_rcv() once the queue reaches
-netdev_max_backlog, the limit netif_rx() applied before the commit
-below. The frame is dropped before LAPB sees it, so the peer retransmits
-it and nothing LAPB has accepted is lost. Purge the queue on close, so
-stale entries don't count against the limit after the device is
-reopened.
+  lapb_list_lock --> &lapb->lock
 
-Fixes: 514e1150da9c ("net: x25: Queue received packets in the drivers instead of per-CPU queues")
+to the cycle syzbot reports in lapb_connect_request().
+
+Unlink the block and drop lapb_list_lock before waiting. Once the
+block is unlinked, nothing can look it up and take a new reference.
+
+Found by code inspection. With this patch alone, the syzbot
+reproducers still report a cycle; the transmit change later in this
+series removes it.
+
+Fixes: b491e6a7391e ("net: lapb: Add locking to the lapb module")
+Suggested-by: Willem de Bruijn <willemb@google.com>
+Acked-by: Martin Schiller <ms@dev.tdt.de>
 Signed-off-by: Yu Gao <SuperSkidder@qq.com>
 ---
- drivers/net/wan/lapbether.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ net/lapb/lapb_iface.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wan/lapbether.c b/drivers/net/wan/lapbether.c
-index c3630a8..ab71afa 100644
---- a/drivers/net/wan/lapbether.c
-+++ b/drivers/net/wan/lapbether.c
-@@ -39,6 +39,7 @@
- #include <linux/lapb.h>
- #include <linux/init.h>
+diff --git a/net/lapb/lapb_iface.c b/net/lapb/lapb_iface.c
+index 670e085..1af36fd 100644
+--- a/net/lapb/lapb_iface.c
++++ b/net/lapb/lapb_iface.c
+@@ -179,9 +179,11 @@ int lapb_unregister(struct net_device *dev)
+ 	if (!lapb)
+ 		goto out;
+ 	lapb_put(lapb);
++	__lapb_remove_cb(lapb);
++	write_unlock_bh(&lapb_list_lock);
  
-+#include <net/hotdata.h>
- #include <net/netdev_lock.h>
- #include <net/x25device.h>
+ 	/* Wait for other refs to "lapb" to drop */
+-	while (refcount_read(&lapb->refcnt) > 2)
++	while (refcount_read(&lapb->refcnt) > 1)
+ 		usleep_range(1, 10);
  
-@@ -132,6 +133,16 @@ static int lapbeth_rcv(struct sk_buff *skb, struct net_device *dev,
- 	if (!lapbeth->up)
- 		goto drop_unlock;
+ 	spin_lock_bh(&lapb->lock);
+@@ -197,10 +199,8 @@ int lapb_unregister(struct net_device *dev)
+ 	timer_delete_sync(&lapb->t1timer);
+ 	timer_delete_sync(&lapb->t2timer);
  
-+	/* A frame dropped before LAPB sees it is like one lost on the wire,
-+	 * and the peer retransmits it. This keeps a peer from growing
-+	 * rx_queue without limit.
-+	 */
-+	if (skb_queue_len_lockless(&lapbeth->rx_queue) >=
-+	    READ_ONCE(net_hotdata.max_backlog)) {
-+		DEV_STATS_INC(lapbeth->axdev, rx_dropped);
-+		goto drop_unlock;
-+	}
-+
- 	len = skb->data[0] + skb->data[1] * 256;
- 	dev->stats.rx_packets++;
- 	dev->stats.rx_bytes += len;
-@@ -352,6 +363,7 @@ static int lapbeth_close(struct net_device *dev)
- 		pr_err("lapb_unregister error: %d\n", err);
- 
- 	napi_disable(&lapbeth->napi);
-+	skb_queue_purge(&lapbeth->rx_queue);
- 
- 	return 0;
- }
+-	__lapb_remove_cb(lapb);
+-
+ 	lapb_put(lapb);
+-	rc = LAPB_OK;
++	return LAPB_OK;
+ out:
+ 	write_unlock_bh(&lapb_list_lock);
+ 	return rc;
 
 -- 
 Git-157)
