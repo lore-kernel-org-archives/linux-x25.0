@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796451025;
-	b=Umq45M923YsjDyUl2poe9WlOuzeBjwM3cXjJkxX5nsnaDJWj7UJrjxntvhCi0OYRTWF8
-	 YNHu9t7cW8bv7oaYcZKEvraGhDiHW6OQqb9kRBbPNJ+/ccKprAzUtxviZ5KIMCc/AiPg9
-	 M8y0JQ34mJ9mNIAphRtsuwhFObiyBrfbahhKGEs9oYbcJqFajflc/9Vcswe4lf+hCvvec
-	 m+mpasGT8oNsQSbWNedLnEPCTK+7uSoIsisFNNf8jLPBtJTtyepUvWR5gXM5Q435Zsnyi
-	 e9DvXAc4wmJbwFMhNkH55E+YB8z/pKWzljz/mtmxX0vP1Bdr4xFNhFFAsiySXqTvuiQ==
+	t=1796492356;
+	b=1uY4O43I8DehWxY7bCaU1q6svHmRzQsVy7rLnyMLUHQ96uT16WX2/EHKmIVg6VXyfA/2
+	 o5JyH5SYTFNt5ipb4Z5XDKAKgZQE4llr5SUqLUjaBxMnP/sLXDpVrUwM6DxozSGga5VCZ
+	 OA/G9vu2tFvriUQn+xO2FYKEEJGJOA9LJg9brGaYyW6jWhNd81Vsr6zgypDWuImq8LaQO
+	 yieKPJITGzxISoKproXTg9RSlIQ50mqMqvYtMTLeYaYwxjrigkPcRFnEBA8HS4WwDc/6L
+	 ED/hjzJHYT2sfTQXIqvFQOp8ycwkBcEFZgrhMlzAm7YRvfDsHeoa9ZIH142a7JMeH/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796451025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796492356;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=tA5VzWcGFIN033vJPXh2PLhabItBIndc0RY+nefzdpE=;
-	b=v3Z0Pacq0ZK/7KNfo8eYCPb3Rf1c7EEJEFVF3a2mVBP5NIv7sZsCctktD1/05ZKXHyFe
-	 +FeSauqy4isYe0FLDRxbCWCExBVHjm2MV8vCE67XBPttPoIy2Z6/nMbPJbfiEZIFX05cS
-	 YV4hAfiNS66jE4ieXLlmXViTo4kAgyfAwt4XwqVy2aG6V6O8yEDJQl5xr9ZfaMXIQbWQ1
-	 aJjWJ41jU/ypIkmcELYhqIQ9EuS4/ZE6CVDfOiEGN6Ted6Z6UNG5zphgsoGGul6p+ShQ+
-	 C9vDAgmgK1Iw2y2h8YxmeYiF/Vl1fBW9rzSvugrtE8kGcGtzCVRI+Uv6D9vm5P/PvCA==
+	bh=vP4xMs6yYM6Vq9hFhYkOY/vyInOamxYf1ohmyagEoLg=;
+	b=g6GMEMZ9AyA4A2RwNXjmTmcDB9D5q1fvIXcI1kmxWDfiw44fg2TC7hc8xSFJvWun5qvC
+	 nrS8FCXUKDXnGgHyGjvH4H9KMjPaptqMf2SvpSy25XnyraCCI7T6n3aYV9wVEHwtg3pJ5
+	 qhWn9BcR04u2K5a7uWhpY5mrFOIEgtLSDsT2n+3oJY8lhuEbApInoe56fAPMXB8ezBmQs
+	 LCJwyDOhC56TSiRn4sRjK06bvof2+ap5iLVXESVYNoUGGiHKGSx/7Lco7QHh1swXfAT7x
+	 cvEOuSyBQKavqpctrvNKhVCvpIXQzk0ZGZqLZRCi+Zdwol9v+jB8rbGAaof1AgtEsgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1j8V7M5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bmf2QDDs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E24A5606A322;
-	Sat,  5 Dec 2026 06:10:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A9CB606A31F;
+	Sat,  5 Dec 2026 17:39:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1j8V7M5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DD521F0092B;
-	Sat,  5 Dec 2026 06:10:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bmf2QDDs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46131F00A07;
+	Sat,  5 Dec 2026 17:39:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796451024;
-	bh=tA5VzWcGFIN033vJPXh2PLhabItBIndc0RY+nefzdpE=;
+	s=k20260515; t=1796492355;
+	bh=vP4xMs6yYM6Vq9hFhYkOY/vyInOamxYf1ohmyagEoLg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=j1j8V7M5jnH08XkTgCzj9BFxOLAA4CvGAh88WS6Qkg61duwaX3vS1tbMqF6SX0uWF
-	 y+/2cJ4XrhLRca4jY1WuW5n01quVLTA+/eiePIMsVX+8E4d/MKagtNxv1heay/3QO0
-	 mjvXNC2/HYFinqsLMuMXe6MpWvchLUxeM7WYq1VeNY7xwMD6hjTetK410ex65HK9kc
-	 nAaphNy5dnFWjAiVE6n9nTkx90Xy0fAGNoEX9oXK8q+0VXWGifqIXWdbB5f0vRvero
-	 7qJuUGdOUlkQWZj3Ba3fOqRqetQsDMG+ES9LSyMntHVyrfBFjmkXaXQi0kfgPvjt3b
-	 HXqD8D454Auvg==
-Subject: Re: [PATCH net v3 1/2] net/x25: don't call lock_sock() from softirq
- in x25_kill_by_neigh()
+	b=Bmf2QDDsCvpKrIIBDmbfZqJeuHVjs8hoD09K38EvysgJT/VnRiZQBNgayjX3urovR
+	 KvOS6KvqqYW/K9Pg/jWT1T3Pn+0oLkx3uuHSRqWXVidrREH8o/j9ILCG02BnSA6iW1
+	 YF8x65t5T4BlzU9yZhXaoPe3o/DlwMTtaKAnH7xyfA3N7PCeA2q3AiiMvwfPQzKhn4
+	 q7AmevJMOXq6V7WjZvMQL0U2TMaylF18UwD65TscUYu4CvMwwElLURDVSjMIPRKRcF
+	 wnVU1szuKqSn1vWluegHxgnvpndtwW4kU2b7+j4rjzyR7IkE8U8f4N+EJKzJ8Rmj3L
+	 0DM2VF3NBj9tw==
+Subject: Re: [PATCH net v3 2/3] net: lapbether: bound the receive queue
 From: netdev-bot+sashiko@kernel.org
-To: ms@dev.tdt.de
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, linma@zju.edu.cn,
- duoming@zju.edu.cn, xiyuyang19@fudan.edu.cn, tanxin.ctf@gmail.com,
- bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
- linux-x25@vger.kernel.org, netdev@vger.kernel.org,
- ngocthang2710.1999@gmail.com, 847807867@qq.com, krystianmkaniewski@gmail.com,
- syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com,
- syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com,
- linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Date: Sat, 05 Dec 2026 06:10:23 +0000
-Message-ID: <179645102314.3146.15283327188436489540@kernel.org>
-In-Reply-To: <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
-References: <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
-X-sashiko-severity: High
+To: SuperSkidder@qq.com
+Cc: ms@dev.tdt.de, netdev@vger.kernel.org, hdanton@sina.com,
+ davem@davemloft.net, horms@kernel.org, xie.he.0141@gmail.com,
+ andrew+netdev@lunn.ch, edumazet@kernel.org, corbet@lwn.net,
+ willemb@google.com, syzbot+8328573e4d0514392471@syzkaller.appspotmail.com,
+ linux-doc@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-x25@vger.kernel.org,
+ syzbot+059a2795ad4cff2a2695@syzkaller.appspotmail.com
+Date: Sat, 05 Dec 2026 17:39:14 +0000
+Message-ID: <179649235448.3146.5216638636094775268@kernel.org>
+In-Reply-To: <20261202-lapb-unlock-v3-v3-2-65b6ce65141b@qq.com>
+References: <20261202-lapb-unlock-v3-v3-2-65b6ce65141b@qq.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-x25@vger.kernel.org
@@ -73,7 +70,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 1
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -81,184 +78,151 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] This is fixed later in the series, so the baseline decision is
-  false.
-- [Low] The commit message relies on an ordering: "clear the flag only
-  after x25_disconnect() has reset the LCI".
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch adds
-  a comment and commit-message claim that it is solved: "Process context…
+- [Medium] The new limit check in lapbeth_rcv()
+  (drivers/net/wan/lapbether.c) runs before lapb_data_received() and…
+- [Medium] The patch is titled 'bound the receive queue', but the bound
+  only applies to indications that start in lapbeth_rcv().
 
 --
 
-net/x25: don't call lock_sock() from softirq in x25_kill_by_neigh()
+net: lapbether: bound the receive queue
 
-x25_kill_by_neigh() no longer calls lock_sock() and takes the socket
-spinlock instead. Sockets that are not owned by user are disconnected right
-away. Owned sockets get X25_KILL_FLAG and are disconnected later by a new
-x25_release_cb(). While flagged, they are hidden from __x25_find_socket()
-and cannot transmit. NETDEV_DOWN also gets a new sleeping sweep,
-x25_kill_by_neigh_sync().
+This patch drops received frames in lapbeth_rcv() once lapbeth->rx_queue
+reaches netdev_max_backlog, so a peer cannot grow the queue without limit.
+It also purges rx_queue in lapbeth_close(), so stale entries don't count
+against the limit after the device is reopened.
 
-> diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
-> index 802688d5ad568..43c606a6bfa5a 100644
-> --- a/net/x25/af_x25.c
-> +++ b/net/x25/af_x25.c
-> @@ -200,6 +200,32 @@ static void x25_remove_socket(struct sock *sk)
->  	write_unlock_bh(&x25_list_lock);
->  }
->  
-> +/*
-> + * Process context only: wait for owners that x25_kill_by_neigh() deferred,
-> + * so no socket still uses nb once the device goes away.
-> + */
-> +static void x25_kill_by_neigh_sync(struct x25_neigh *nb)
-> +{
+> diff --git a/drivers/net/wan/lapbether.c b/drivers/net/wan/lapbether.c
+> index c3630a82913bf..ab71afaaf8482 100644
+> --- a/drivers/net/wan/lapbether.c
+> +++ b/drivers/net/wan/lapbether.c
 
 [ ... ]
 
-> @@ -222,6 +248,7 @@ static int x25_device_event(struct notifier_block *this, unsigned long event,
->  			nb = x25_get_neigh(dev);
->  			if (nb) {
->  				x25_link_terminated(nb);
-> +				x25_kill_by_neigh_sync(nb);
->  				x25_neigh_put(nb);
->  			}
->  			x25_route_device_down(dev);
+> @@ -132,6 +133,16 @@ static int lapbeth_rcv(struct sk_buff *skb, struct net_device *dev,
+>  	if (!lapbeth->up)
+>  		goto drop_unlock;
+>  
+> +	/* A frame dropped before LAPB sees it is like one lost on the wire,
+> +	 * and the peer retransmits it. This keeps a peer from growing
+> +	 * rx_queue without limit.
+> +	 */
+> +	if (skb_queue_len_lockless(&lapbeth->rx_queue) >=
+> +	    READ_ONCE(net_hotdata.max_backlog)) {
+> +		DEV_STATS_INC(lapbeth->axdev, rx_dropped);
+> +		goto drop_unlock;
+> +	}
 
-[Severity: High]
-This is a pre-existing issue, not one introduced by this patch. However,
-the new comment above x25_kill_by_neigh_sync() and the commit message
-both say "a sleeping sweep makes sure no socket still uses the neighbour
-on return". Does the sweep actually guarantee that?
+[Severity: Medium]
 
-x25_route_device_down() removes the routes only after the sweep has
-finished. nb stays on x25_neigh_list until NETDEV_UNREGISTER.
-x25_connect() holds only lock_sock(sk), not RTNL:
+Does this comment hold for every frame type dropped here? The check runs
+before lapb_data_received(), so while rx_queue is full LAPB sees no
+incoming frames at all. That includes I-frames carrying N(R) acks,
+RR/RNR/REJ, UA, DM and FRMR responses, and SABM/DISC.
 
-x25_connect()
-    rt = x25_get_route(&addr->sx25_addr);
+The peer only retransmits its own I-frames and commands. It won't resend
+acks or responses that we dropped. Only our local T1 recovers those, and
+each T1 expiry in state 3 increments n2count:
+
+net/lapb/lapb_timer.c:lapb_t1timer_expiry() {
     ...
-    x25->neighbour = x25_get_neigh(rt->dev);
+		case LAPB_STATE_3:
+			if (lapb->n2count == lapb->n2) {
+				lapb_clear_queues(lapb);
+				lapb->state = LAPB_STATE_0;
+				lapb_stop_t2timer(lapb);
+				lapb_disconnect_indication(lapb, LAPB_TIMEDOUT);
+    ...
+}
 
-Suppose x25_connect() gets rt before x25_route_device_down() runs, and
-sets x25->neighbour after the final pass of x25_kill_by_neigh_sync(). The
-socket then still holds nb after the sweep returns, and nothing
-disconnects it later.
+Because the peer's acks are thrown away, the local TX window also stalls.
 
-On NETDEV_UNREGISTER, x25_link_device_down() removes nb from the list and
-calls dev_put(dev). nb->dev holds no device reference of its own. The
-socket keeps nb until the t21 and t23 timers lead to x25_disconnect(),
-which takes about 380 seconds with the default timers.
+Under sustained congestion, can this reset the local link and tear down
+every X.25 call?
 
-During that window, can a read of /proc/net/x25/socket access a freed
-net_device?
+The commit message also describes this as "the limit netif_rx() applied
+before the commit below". Before 514e1150da9c, that limit was applied
+after LAPB had parsed the frame. lapbeth_data_indication() returned the
+NET_RX_DROP verdict, and lapb_state3_machine() had already processed N(R)
+by then. It only skipped the V(R) advance:
 
-x25_seq_socket_show()
-    if (!x25->neighbour || !x25->neighbour->dev)
-        devname = "???";
-    else
-        devname = x25->neighbour->dev->name;
+net/lapb/lapb_in.c:lapb_state3_machine() {
+    ...
+		if (lapb->condition & LAPB_PEER_RX_BUSY_CONDITION)
+			lapb_frames_acked(lapb, frame->nr);
+		else
+			lapb_check_iframes_acked(lapb, frame->nr);
 
-The old code had the same ordering: lock_sock() in x25_kill_by_neigh(),
-then x25_route_device_down(). Should the new comment and the commit
-message be changed so they only claim what the code guarantees?
+		if (frame->ns == lapb->vr) {
+			int cn;
+			cn = lapb_data_indication(lapb, skb);
+			queued = 1;
+			...
+			if (cn == NET_RX_DROP) {
+				pr_debug("rx congestion\n");
+				break;
+			}
+    ...
+}
 
-[ ... ]
+With that mechanism only the inbound I-frame is deferred, and the peer
+retransmits it. That is the behaviour the new comment and the commit
+message describe.
 
-> @@ -492,10 +523,25 @@ static int x25_listen(struct socket *sock, int backlog)
->  	return rc;
->  }
->  
-> +/* Finish a link teardown that hit while the socket was owned by user. */
-> +static void x25_release_cb(struct sock *sk)
-> +{
-> +	struct x25_sock *x25 = x25_sk(sk);
-> +
-> +	if (!test_bit(X25_KILL_FLAG, &x25->flags))
-> +		return;
-> +
-> +	/* Stay hidden from __x25_find_socket() until the LCI is reset */
-> +	if (x25->neighbour)
-> +		x25_disconnect(sk, ENETUNREACH, 0, 0);
+Would it work better to apply the limit in lapbeth_data_indication() and
+return NET_RX_DROP there, so LAPB's existing congestion handling is used?
+If not, could the comment and commit message be changed to describe what
+this check actually does?
 
-[Severity: High]
-x25_release_cb() runs from every release_sock(). That includes the
-release_sock() calls that x25_sendmsg(), x25_output() and x25_recvmsg()
-make in the middle of the syscall so they can sleep for memory or data.
+The later patches in this series don't touch lapbeth_rcv(), so this stays
+the same at the end of the series.
 
-If x25_kill_sock() flagged the socket while it was owned, can the
-disconnect run inside one of those windows? The caller would then
-continue with x25->neighbour set to NULL:
+[Severity: Medium]
 
-x25_sendmsg()
-  release_sock(sk)
-    x25_release_cb()
-      x25_disconnect()      /* neighbour = NULL, lci = 0, state 0 */
-      clear_bit(X25_KILL_FLAG, &x25->flags)
-  sock_alloc_send_skb()
-  lock_sock(sk)
-  ...
-  if (x25->neighbour->extended)  /* NULL dereference */
+Does this bound cover every producer of rx_queue? lapbeth_connected() and
+lapbeth_disconnected() still queue on rx_queue with no length check:
 
-The fragment loop in x25_output() has the same problem. It reads
-x25->neighbour->extended after its own release_sock()/lock_sock() pair.
+drivers/net/wan/lapbether.c:lapbeth_connected() {
+    ...
+	skb->protocol = x25_type_trans(skb, dev);
 
-In x25_recvmsg(), x25_check_rbuf_owned() is called after
-skb_recv_datagram() returns. X25_COND_OWN_RX_BUSY is still set in
-x25->condition, so the call reaches x25_write_internal(sk, X25_RR).
-x25_release_cb() has already cleared X25_KILL_FLAG, so the new early
-return does not fire. x25_write_internal() then dereferences
-x25->neighbour->extended.
+	skb_queue_tail(&lapbeth->rx_queue, skb);
+	napi_schedule(&lapbeth->napi);
+}
 
-The next commit in the series, "net/x25: re-check x25->neighbour after
-re-acquiring the socket lock", appears to add the missing checks to
-x25_sendmsg(), x25_output() and x25_recvmsg(). Could those checks be
-folded into this patch, so that this commit does not open these windows
-on its own?
+lapbeth_xmit() reaches both of them without going through lapbeth_rcv():
 
-> +	clear_bit(X25_KILL_FLAG, &x25->flags);
+drivers/net/wan/lapbether.c:lapbeth_xmit() {
+    ...
+	case X25_IFACE_CONNECT:
+		err = lapb_connect_request(dev);
+		if (err == LAPB_CONNECTED)
+			lapbeth_connected(dev, LAPB_OK);
+    ...
+	case X25_IFACE_DISCONNECT:
+		err = lapb_disconnect_request(dev);
+		if (err == LAPB_NOTCONNECTED)
+			lapbeth_disconnected(dev, LAPB_OK);
+    ...
+}
 
-[Severity: Low]
-The commit message says "clear the flag only after x25_disconnect() has
-reset the LCI", and the comment above relies on that order. Is the order
-guaranteed for the lockless reader in __x25_find_socket()?
+lapb_connect_request() returns LAPB_CONNECTED on every call while LAPB is
+in state 3 or 4. A disconnect request returns LAPB_NOTCONNECTED while LAPB
+is in state 0.
 
-On the writer side, x25_disconnect() resets x25->lci with a plain store.
-It clears x25->neighbour under read_lock_bh(&x25_list_lock). The
-clear_bit() here then has no release ordering.
+So a sender with CAP_NET_RAW and a packet socket on the lapb device can
+queue one indication per 1-byte frame it transmits, from several CPUs at
+once. Meanwhile lapbeth_napi_poll() drains at most 16 skbs per poll, on
+one CPU.
 
-On the reader side, __x25_find_socket() holds only the read side of
-x25_list_lock, which does not exclude x25_disconnect(). It does plain
-loads of lci and neighbour, followed by an unordered test_bit():
+Before 514e1150da9c these indications went through netif_rx() and were
+capped by netdev_max_backlog. The rest of the series doesn't change
+lapbeth_xmit(), lapbeth_connected() or lapbeth_disconnected().
 
-    if (x25_sk(s)->lci == lci && x25_sk(s)->neighbour == nb &&
-        !test_bit(X25_KILL_FLAG, &x25_sk(s)->flags)) {
-
-On weakly ordered architectures such as arm64 or powerpc, can a lookup
-see the flag as cleared while still seeing the old lci and neighbour?
-If so, a frame for a new call that reused the LCI would match the old
-socket. That socket is in X25_STATE_0, so x25_process_rx_frame() would
-drop the frame.
-
-Would either of these close the gap?
-
-  - clear_bit_unlock() (or smp_mb__before_atomic()) here, paired with
-    test_bit_acquire() in __x25_find_socket()
-  - doing the LCI reset and the flag clear under
-    write_lock_bh(&x25_list_lock)
-
-> +}
-> +
->  static struct proto x25_proto = {
->  	.name	  = "X25",
->  	.owner	  = THIS_MODULE,
->  	.obj_size = sizeof(struct x25_sock),
-> +	.release_cb = x25_release_cb,
->  };
+Would moving the check to the enqueue point, in the indication callbacks,
+bound every producer?
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-x25-kill-by-neigh-v3-0-7f05bdff15b1%40dev.tdt.de
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-lapb-unlock-v3-v3-0-65b6ce65141b%40qq.com
