@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796608134;
-	b=Ouc23y89yGpi+00rFN+laOzrPhe0E/yas9y3mEx/6vkCw/oZQx4ABOQmAaDrupG0yOS4
-	 sbuk9PpQq/LKTEDmK4VmMTAmq5VtXGLBtuWGGY36f4Hcj3IC+m43ql++1sqGxaboQmOzz
-	 aD/8KVfcrOW+/Dskx7mU7/Ww0K7M1Wbtw2TF0xyItnFtJd+HdSd4BlwQ/IsjMbUXFJnmB
-	 dcmsNY3rvwN7PVc0f741FRnuhRKjiwzqUFDEvzHAM+ZOBd+qjUQjC5PQIb2ZlcKD/3Ahb
-	 vPiNYuyWjio5+WA2M5x5Si2+efnkxsSN8no8Bdt/IvCZOVGlWpK2Xp5ff8g10UYWPfw==
+	b=zPyQluMeVpZ2Z9UVZOos8HJqZAMphPph7ZKfTfwzqIDO5sA02mPk6A38lYciK7W7S0ON
+	 4iQ9y21y5XuIf3SXM2m735Vnz54XBjAcvwUzt06lYMCWMaynNjdebU+UYXbVf/J628saz
+	 WObPWb3CqfGJ4tidBIxQBAT7YRzeZDT/045fuF7HkFkGYpRaN4LuuqbZiWttdNT0vtvQ1
+	 C/nQajvkaH5nlmZuLgqgJUAJZ/uqog/8Grtv3rwCXyzaKe07AvsLRCCsRGLAuqdGFlCXk
+	 /wNe9SOVAxKNnBSX328ezmIZgJgRvwFmWQ9yn4Qjh90/2K+ZqQZA/YVSmTSqipE6Vtw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796608134;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=EGGxqEHs2hF+MVJJMEr/ZP+kOkovoUyWs5P06Ub83Yg=;
-	b=gjn1Y+iHO3/bQIkK6UnNurvxRURMN3xawUoiGgAh6wKv7A5LeJo8UfXiun/L9HBjeCu9
-	 qgSQsiCzXLUfkwykmY8Yxa+olGU3Uu8N4Oj/JyO2NEjLZ0fP4bMEG+xddyd+/XZsQoFwh
-	 BxL3AZNNHe7qnpkz5LesZFIjoZHsG2zVWWR65NRvHGTZ//hvxV6TCyF2szx1jvnLwDPR0
-	 pLpbrKWrtGNWPqHmbzDIvoAEUvZv8NqJs6YRNQQGTZJfJV+zEnh890p5WUsstSPh6SDM3
-	 ybDC1yhNRlnD9te39vBYLzI0w2lQdygVyjtgiw/mAY2hBhvF71kV9Dz1hOTaHu/AyTA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hfpckTPvsGtwDHazmUD1zMYG/AFGgjFnRhPRP057kg8=;
+	b=r00dIXITqf/qdueMxlAlqTYdkAYs+wjpDTAgoleaQSSDATd03WhaPBmamznrOxPKGYWc
+	 Cnr7dzeAL5bNwroYpoUlAspOyAFKxuNWJGQCzec9vk8+Hx+OjeYY+kVXvGLnQ+P49KydY
+	 LrPOGLGAUOckMXeMRPljxBvbsR0XLona+zdHrTjiIHGlBD6sWpWwmAqwaIFCQgJpr3TEc
+	 vCTmdGU8LKJ4dxyBNYaOYt27NHD9PyuNy6tMNFrriFn56uQ8LZsqLgkv2o/iNPFhE+Wnr
+	 m0nIXFxSHVGkYaJD0gmv7xtxra3Wyx53obiZjjBdK330SfQTAvf7HQkNMb8161v6ffA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXbM3x+k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=neHQ42Mq;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A1C606A334;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0B4606A336;
 	Mon,  7 Dec 2026 01:48:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXbM3x+k
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=neHQ42Mq
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796608134;
-	b=t3dFKd+5Jyh3dz5aGg7s4QiBYQsp3vMblJC8BoFJmZpcoIel4UZjtPiUwU7+6O3GMXmM
-	 SR8uLxjzCK1zfvpVHfDkKklcWi5pF/VzL1icXiFrIg6ExZSDoyc/SrORrAEYHaGRLEmMR
-	 qzG4fgt1w87Fj9H1Odo9fYl/LtWACdBMXlV8EZ0NUi+YZ2KEzg7b05CKC5qgx8Hadvk12
-	 pqiiCno2CBdeDH/OYQCnuaMFJR9xSqy35r3z16JtQSf5Y0gQGE6RtXUZsJAwGE0Yj0EyH
-	 6IHbyOdEGShkhbIojUZ6VXg9qXlk9tRh7F3z9xX9F3fBnYjpZncnGm0U5VEdr+y2p6g==
+	b=IeWT1q/EDZ3BvFB1kdpgIs4vUjOH7vybIQmxpW/4lq04F8FrmhkDPVgwcwjhNpMHaina
+	 q1otfEbwyBtm9N9jQAII9fJeSjJs56dvtaYUVoyrhihSp4F6MK4lhMhrjcXv3nscdHva3
+	 bres/ogB7tUlb8cAVaZxNtDpzXv9/OWs2uAgBeAuTscOkxn+jsRmKpO+0Mm9vHR6mN59f
+	 FLofDMQyPe40zhdEjPf6kkFIPJqaYeI0AFgSkRLZV4sMduMbHRqEX25I2HdTtQLkQN/SD
+	 lxXtV39RZArcGc9ZphHODaEkrJBu9nKynjbdhgRyqpoeIMTvpOtG7CvQLh1jzlNDKcg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796608134;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=EGGxqEHs2hF+MVJJMEr/ZP+kOkovoUyWs5P06Ub83Yg=;
-	b=xZWcvQY9/Dj5TBamhLZaza8enwuHY07Uv59K5i4qqm0LR6GN5RUpezp/xwjGuru3Tw13
-	 vqOAgcBvkMH5+GcdKLO7vN5lgl5XhwTLhne9sjP38AsQ6xwNn1WjS18WzBj1VpzIJ25YC
-	 9cvVUCKmWSsnDjay3FDW7eXymJrXEg1i9wVl3+Fea7TeZm+H3NoAmwnj/iqWoa8iFl2ai
-	 oWtCEa91XUAtW7wqNcEYuMw8wJ49u/ik/skGP/SakxcnsUiJmUYnvb4ZaojiyC5m23I8+
-	 mnFNTj7Wfqoix8b4wO14fHGXBT1kAEVVvgUllihcZv4wan4naU4x/AC9R9vDKsCagDA==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hfpckTPvsGtwDHazmUD1zMYG/AFGgjFnRhPRP057kg8=;
+	b=qCZ5zQSdux5Qs9nDDs7iX8rgUIUwhxQOeEfSmfwGxI9UEZeoTr3arBlrSXkyFejyc/ti
+	 UnHjSfHVPebX606/T/6kK7Nkn9XwJcnUtajkhngTCFheuZ6YMcRBbAwtBAk4H35Nxlgmj
+	 Fh9ukH0CTCAh0i7q88oJprV16aW5+kSvcT3CjoupbERuGSKGYG2VRPzeoBKXSkMgIKOqU
+	 oK3sfS6guDyolL5Mc75N8dEW+JP/8kW4cZURCIXnECkl709J1fKR78JhAX5GHIxLah/hn
+	 iiaYNmd/mliStTbNT57X48w5olwHRvh1EFDbynWgToJitwx53v3xZW1PT7JHxV6sLtQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 782811F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id CD2E61F00A07;
 	Mon,  7 Dec 2026 01:48:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796608133;
-	bh=EGGxqEHs2hF+MVJJMEr/ZP+kOkovoUyWs5P06Ub83Yg=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=QXbM3x+kEgL6P4tgyNFdWbkpIdjCEWKge4DByzDZN89l4a/M31JcXBFDqi8SRtL+r
-	 1uX0RcT+5q25C50EbxZVRVXdGI8cgN8NbLtlgDCUT3hygnuTYGOvsWBRbSi9I4Df+y
-	 cyzRMz6vheir7VXHxDV6mSkpq958u3qWI/EarVJOuQ3bO1PLwGWL9qTxu9AsyogBc+
-	 noTsvO03DGUlF9ux+fit4Ll9M3UPjO0cgc7Xzfv34vvjV+OLRNxxCgPw8lcXEmltnF
-	 KFdoM/xEoMyKD7rEQpnxAEZJuei0pk3qhV/dUQra5ScCsHUh3WwYBXRdWfVDnoPF6N
-	 XgJLufGxnOovg==
+	s=k20260515; t=1796608134;
+	bh=hfpckTPvsGtwDHazmUD1zMYG/AFGgjFnRhPRP057kg8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=neHQ42Mq0uLxOUXrbNBPndtoXjSMHdqfL6VsTLUDn4lK8qb6jxaXfg0hcS5dyLjuX
+	 jdESbdWnPNoVCinsOUnim1P2LCsYSYRR7SB/BMY6LB2eEhCpBaX7Hk2KlmhAWHWi0L
+	 3nIVG1cF2VIQ5v4QYCneh2dJpzEryY2xFgsnjNz9vyYiDIU9LAEECtWIoE6MIoWVoa
+	 Kl7KyKCVmcU9bPty5pZKIaT9dLJs9t19SOan/iKrk8RgsOh63q3EoXAhICFiuydEH1
+	 f906wd5kTbgJZH2Z/giW1vb0b4Z78ks0SDLxJxaM8q/ktI944XHpMKXuep+LA8YFFk
+	 c+ePNADiZV6RA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C878150A38;
-	Mon,  7 Dec 2026 01:48:52 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 558FF50A2F;
+	Mon,  7 Dec 2026 01:48:53 +0000 (UTC)
 From: Yu Gao via B4 Relay <devnull+SuperSkidder.qq.com@kernel.org>
-Subject: [PATCH net v4 0/3] net: lapb: fix lock cycles between LAPB and
- lapbeth
-Date: Sun, 06 Dec 2026 17:48:50 -0800
-Message-Id: <20261206-lapb-unlock-v4-v4-0-f439202955d6@qq.com>
+Date: Sun, 06 Dec 2026 17:48:51 -0800
+Subject: [PATCH net v4 1/3] net: lapb: drop lapb_list_lock before waiting
+ for users
 X-Mailing-List: linux-x25@vger.kernel.org
 List-Id: <linux-x25.vger.kernel.org>
 List-Post: <mailto:linux-x25@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-x25+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMQQrCMBBFr1Jm7UAMoaJXEReZyWijNS2ZtAild
- zfR5Xv8/zZQyVEULt0GWdaocUoV3KEDHnx6CMZQGayx/dGaHkc/Ey5pnPiFq0PH5nQ2HIg5QD3
- NWe7x8wteIUmB21/qQk/h0lJtRl4FKfvEQ1Nvr0Uy7PsXFMN+SZAAAAA=
-X-Change-ID: 20261206-lapb-unlock-v4-4c0790cdbccd
+Message-Id: <20261206-lapb-unlock-v4-v4-1-f439202955d6@qq.com>
+References: <20261206-lapb-unlock-v4-v4-0-f439202955d6@qq.com>
+In-Reply-To: <20261206-lapb-unlock-v4-v4-0-f439202955d6@qq.com>
 To: netdev@vger.kernel.org, Martin Schiller <ms@dev.tdt.de>
 Cc: Eric Dumazet <edumazet@kernel.org>, Hillf Danton <hdanton@sina.com>, 
  Simon Horman <horms@kernel.org>, Xie He <xie.he.0141@gmail.com>, 
@@ -102,72 +99,75 @@ Cc: Eric Dumazet <edumazet@kernel.org>, Hillf Danton <hdanton@sina.com>,
  Andrew Lunn <andrew+netdev@lunn.ch>, Randy Dunlap <rdunlap@infradead.org>, 
  Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796608131; l=2488;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796608131; l=1708;
  i=SuperSkidder@qq.com; s=20261125; h=from:subject:message-id;
- bh=LHTP9GiEN0gK3t8wEk/xLGkm1H31HmV8EqohTUucOF0=;
- b=agbUPKsbRlq7saKQTr6aC/kePFUdaZMd0MxkgGAvdUYYxvq+f2MhXEhktvD9uC4Xipk6vKzMe
- DZOWH0u6KlJCtQzPv4aobbRtfrF2xF82u7SB/1mKDhPSmHScUTYMOdn
+ bh=99pwjyUTomguINlWJ2PzpiZyACtjMT1Oh/LGrIoSB+0=;
+ b=sx6FX3w3GKUb2tw0kuX2UUIby7V4t8T8p2L4ogMzJPBntytJ6FPmD54c2NiEkjqlw2b4U/plk
+ CBvgKY+x80dBoZaNsBdHqrQQ9cN6AkwaR5Hr1St394p/adtIvqBlyf3
 X-Developer-Key: i=SuperSkidder@qq.com; a=ed25519;
  pk=HtDU+fHDhp/b7yb+opRFNaSEtNxybJRlJ2dM9BnxMwU=
 X-Endpoint-Received: by B4 Relay for SuperSkidder@qq.com/20261125 with
  auth_id=1634
 X-Original-From: Yu Gao <SuperSkidder@qq.com>
 Reply-To: SuperSkidder@qq.com
+Content-Transfer-Encoding: 7bit
 
-syzbot reports two lock cycles between LAPB and lapbeth. LAPB calls
-the driver's transmit callback with lapb->lock held, and a lapbeth
-device on a tunnel that routes back into a lapbeth device re-enters
-LAPB from there.
+From: Yu Gao <SuperSkidder@qq.com>
 
-Patch 1 stops lapb_unregister() from holding lapb_list_lock while it
-waits, patch 2 bounds lapbeth's receive queue, and patch 3 passes
-lapbeth's frames to the driver from a work item, without lapb->lock.
+lapb_unregister() sleeps in usleep_range() under
+write_lock_bh(&lapb_list_lock) while waiting for other users of the
+control block, and then takes lapb->lock under that lock, which adds
 
-Tested in an arm64 VM with lockdep and KASAN, and with PREEMPT_RT
-and KCSAN: the two syzbot reproducers, an X.25 call over two lapbeth
-devices, ifup/ifdown under traffic, a lapbeth device looped back
-through a gretap/MPLS route, and a SABM/DISC flood.
+  lapb_list_lock --> &lapb->lock
 
-v4:
-- send from a BH work item in LAPB instead of lapbeth's NAPI poll
-  (Sashiko)
-- defer only for lapbeth; hdlc_x25 cannot re-enter LAPB and is called
-  as before (Sashiko)
-- bound rx_queue where the indications are queued: refuse data frames,
-  merge link state indications (Sashiko)
-- Link to v3: https://lore.kernel.org/all/20261202-lapb-unlock-v3-v3-0-65b6ce65141b@qq.com/
+to the cycle syzbot reports in lapb_connect_request().
 
-v3:
-- cap the TX FIFO and limit each drain (Sashiko, Martin)
-- add patch 2: lapbeth's rx_queue has no limit; with only patch 3
-  applied, a SABM/DISC flood grew slab by about 200 MB in 150 s
-- fix the schedule_tx() wording and document the new API (Sashiko)
-- add __releases() to the lapb_tx_unlock() prototype (Sashiko)
-- Link to v2: https://lore.kernel.org/all/tencent_3E0B7A77095DABF2713232EE51F7A334BF07@qq.com/
-  (patches: https://lore.kernel.org/all/tencent_BFB53B9AEE4AF90B99337798FB43DACAC506@qq.com/)
+Unlink the block and drop lapb_list_lock before waiting. Once the
+block is unlinked, nothing can look it up and take a new reference.
 
-v2:
-- fix the lock order in LAPB instead of lapbeth (Willem)
-- Link to v1: https://lore.kernel.org/all/tencent_AD34C10B65771ADD86725F3221EE31778507@qq.com/
+Found by code inspection. With this patch alone, the syzbot
+reproducers still report a cycle; the transmit change later in this
+series removes it.
 
+Fixes: b491e6a7391e ("net: lapb: Add locking to the lapb module")
+Suggested-by: Willem de Bruijn <willemb@google.com>
+Acked-by: Martin Schiller <ms@dev.tdt.de>
+Signed-off-by: Yu Gao <SuperSkidder@qq.com>
 ---
-Yu Gao (3):
-      net: lapb: drop lapb_list_lock before waiting for users
-      net: lapbether: bound the receive queue
-      net: lapb: don't transmit lapbeth frames under lapb->lock
+ net/lapb/lapb_iface.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
- Documentation/networking/lapb-module.rst | 22 ++++++--
- drivers/net/wan/lapbether.c              | 64 +++++++++++++++++++----
- include/linux/lapb.h                     |  6 +++
- include/net/lapb.h                       |  9 ++++
- net/lapb/lapb_iface.c                    | 89 ++++++++++++++++++++++++++++----
- 5 files changed, 167 insertions(+), 23 deletions(-)
----
-base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
-change-id: 20261206-lapb-unlock-v4-4c0790cdbccd
+diff --git a/net/lapb/lapb_iface.c b/net/lapb/lapb_iface.c
+index 670e0859a..1af36fd50 100644
+--- a/net/lapb/lapb_iface.c
++++ b/net/lapb/lapb_iface.c
+@@ -179,9 +179,11 @@ int lapb_unregister(struct net_device *dev)
+ 	if (!lapb)
+ 		goto out;
+ 	lapb_put(lapb);
++	__lapb_remove_cb(lapb);
++	write_unlock_bh(&lapb_list_lock);
+ 
+ 	/* Wait for other refs to "lapb" to drop */
+-	while (refcount_read(&lapb->refcnt) > 2)
++	while (refcount_read(&lapb->refcnt) > 1)
+ 		usleep_range(1, 10);
+ 
+ 	spin_lock_bh(&lapb->lock);
+@@ -197,10 +199,8 @@ int lapb_unregister(struct net_device *dev)
+ 	timer_delete_sync(&lapb->t1timer);
+ 	timer_delete_sync(&lapb->t2timer);
+ 
+-	__lapb_remove_cb(lapb);
+-
+ 	lapb_put(lapb);
+-	rc = LAPB_OK;
++	return LAPB_OK;
+ out:
+ 	write_unlock_bh(&lapb_list_lock);
+ 	return rc;
 
-Best regards,
---  
-Yu Gao <SuperSkidder@qq.com>
+-- 
+Git-157)
 
 
