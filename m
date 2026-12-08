@@ -1,49 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796698214;
-	b=dcwyP9wF0Hj1p5/FpfnUZQfexF4589jX7DXLGVfJ8wwWf0A02MfhiVGPaDliNeRXIbOG
-	 Bcbk6ktCZHr/tn6w5jsOnc92ZjxFQ5EfHowLLlV2tthi7Z6OaWvYCKpCP4aIyDoj4Rx4j
-	 JTGS2dc+Q7kn4O2jjK5amzq2NCUtHd4Tyw362eXQNHbwkTqkfx0S5aZd0EoxYJ8XATiEn
-	 AbMlRJp9gs8Gi6YsZo4RQZFk3UyzO21VbWX2Ab8wUp/RG+AXlp0n0jGcEdP+ZdBgJN335
-	 /jq0HfS769hPaysQzjsn9O4vNS9gzfACmd8p5Wz5ka41b6sjxKUH3mxK47SEQqUSztA==
+	t=1796720550;
+	b=WwD/H0FTfwYKmXK+IJAf0F/94WMJCwGV87FQx0WYJP8lMwWEIOSal6ljXMoRy5161xwM
+	 pac0H+kVWNb0OvZCwH6Ocj3f/0YnQPEmB+WF5DswfAU8I0JVh76NmParmSLcGOZHHGqdU
+	 RiWvjk1fcvT58mccXaK67bJsD2X7Rks7PmMqCmKz+y3k9EThHHd6PNy7Bj6lelwEanhwd
+	 gf52lSxDzKQw9Mt3olkdr6/o9WOE4YZ4twm8dhwz1mFGt6KcDJD0Q/szIETseT3/w4TVl
+	 2ZLG1W8vv8PZhCcjPNlXX/t5u+HbpoU9KUHAOcGlOuJAWeEwcc7YN8BbwmFS/ajOkdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796698214;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=Z8ydsZ35MsGqHj1y8Tq1BTun1yVs1SJgBC4vidsJlko=;
-	b=w0drh2Xe0FWi7xMx3e/+jLXgWq5C3lNx45B9fnU6QCOxsiqLDARgdROWgvpNXrnghV9q
-	 VfcsiO84FQc0/BrXjgqeYeaPK9llD2E1xVdVrYkAlsd85qlQ5sVm9CFSA6nLNlzdiU+Dx
-	 V9/KA3URIZHxfrZv6FENctm+AJiJV92pf8USarOlgJ1OVcPondlyeOh9aunAymUrD7sDW
-	 hYF/WUoRtr9Iz6jTUZ5WZG26uVsJ/aDCCwcttD7wKXtKFrBj8CTTyxpLmBBX19uOYuZRB
-	 ylDmriulOHrq96GFTxSxmIlVeTuHtyrT6CQKyV9riuMxD3G2wPDACwt85RHFjNCvqGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720550;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
+	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:
+	 X-purgate-type:X-purgate-ID:X-purgate;
+	bh=6iaCEe5gK6i2ks0TrVqMFTGmYsKmmkBhBrySIPO6pDg=;
+	b=CEZCBI3qwaUX9hVDdxTVdS0wCIdCZ5z2xS0+1S4HG3Qdf10b7bJEu8SQjWuPr4cbzKZO
+	 gFGb39D8nRVrkwf/17YSb47Zel52pAE7vF/9qJ2JKoNekGFmv3qf/NnaLJYcG69iNHCXV
+	 b0pelOX3ZZW9Sv3jB/YZsSZofeFywpx2p0ShrnKje1Chbn3Zbjxr1P9bVQC0D1npQAbGE
+	 AaQuRH80yicg00jpN1tFkIISV2yr2adbWHZyTs3gbmKsW3/4NNKenKGCu8pFx7a9As1kU
+	 Ua9xTGRvZ5ydXIjsmk1w3F2O8EesLSJeRfRhgrLIOMmF36zxwuHYc/uzARJKBBRu99w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyef6l7Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=dev.tdt.de;
+	spf=pass smtp.mailfrom=dev.tdt.de;
+	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=tf103Syk;
+	arc=none smtp.remote-ip=194.37.255.70
+Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E6C606A32F;
-	Tue,  8 Dec 2026 02:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818FB606A31D;
+	Tue,  8 Dec 2026 09:02:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 818FB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyef6l7Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65E381F0092B;
-	Tue,  8 Dec 2026 02:50:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796698214;
-	bh=Z8ydsZ35MsGqHj1y8Tq1BTun1yVs1SJgBC4vidsJlko=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Vyef6l7QdKeB+709n4aXXcwX+wuxNeBS4gvdoxNiJMkNCLW10h2FAmrwFUSFzfKTG
-	 SQskDVX37ImoZ1traq4Kr9kbwgwoz89tNFd8VNTOP4nlLvp7jGeMFr7GD3or335q6W
-	 5QAB9YKSO2c7KLsOB+jBWbNujwRIHyeZ2nW66YLrxWVqscWaIWuza3zD7FoBMIascB
-	 NlUg0aO361dpq8MvHvMGKpUswcoOvw8lknccz/qij3IQqQvH0rObowbuV2mHvKwNRJ
-	 GZBPJE963VcSgEaXscSyND6szU845o/7Ri1XhPXaFTczA+HOni82j7SSp90MPwHO9s
-	 8gEOLkwoajYFw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BB23924A6A;
-	Tue,  8 Dec 2026 02:50:14 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=tf103Syk
+Received: from [194.37.255.9] (helo=mxout.expurgate.net)
+	by relay.expurgate.net with smtp (Exim 4.92)
+	(envelope-from <prvs=6816364c5c=ms@dev.tdt.de>)
+	id 1xar5Z-006Rra-7m; Tue, 08 Dec 2026 10:02:21 +0100
+Received: from [195.243.126.94] (helo=securemail.tdt.de)
+	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.92)
+	(envelope-from <ms@dev.tdt.de>)
+	id 1xar5Y-006Rqr-1u; Tue, 08 Dec 2026 10:02:20 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
+	s=z1-selector1; t=1796720539;
+	bh=6iaCEe5gK6i2ks0TrVqMFTGmYsKmmkBhBrySIPO6pDg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=tf103Syk1CuuIxzX07KzveZj37heCbWXtcBSo/eqJrLWTj1Z6g1wSgcWSDjzAL+Zn
+	 +oItEXDkYT/mZXqSn92pFhbo3eD/1odYcpX4VGDb9aY2vovuccxvvmoo1nUOBDViUm
+	 +SqF3SjINbMQvf3Gy90vKaGVl42wbVoxaWIo/71JUGPK/y9cE7N8GnTyjzuds1XQmu
+	 Ws1nYfeU2KPNV9hedeqIXR8z9Bu1/1zzXqp1n9mDoLydEJR8gpU3aQfg4fMwO0Md5l
+	 7TdQGIHtQzpQirLSFDpyF7+xTBTJL+WK1vLrKwk78PJacAea0XvAyHj/uvH4tV3Xf5
+	 YDUtFKXb/Hjqg==
+Received: from securemail.tdt.de (localhost [127.0.0.1])
+	by securemail.tdt.de (Postfix) with ESMTP id 65719240040;
+	Tue,  8 Dec 2026 10:02:19 +0100 (CET)
+Received: from mail.dev.tdt.de (unknown [10.2.4.42])
+	by securemail.tdt.de (Postfix) with ESMTP id 5ECDE240036;
+	Tue,  8 Dec 2026 10:02:19 +0100 (CET)
+Received: from mail.dev.tdt.de (localhost [IPv6:::1])
+	by mail.dev.tdt.de (Postfix) with ESMTP id 380712B0BB;
+	Tue,  8 Dec 2026 10:02:19 +0100 (CET)
 X-Mailing-List: linux-x25@vger.kernel.org
 List-Id: <linux-x25.vger.kernel.org>
 List-Post: <mailto:linux-x25@vger.kernel.org>
@@ -53,45 +71,52 @@ List-Unsubscribe: <mailto:linux-x25+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-x25+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] net: wan: lapbether: validate the frame length in
- lapbeth_rcv()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179669821289.427128.147531938225990771.git-patchwork-notify@kernel.org>
-Date: Tue, 08 Dec 2026 02:50:12 +0000
-References: <20261201-lapbether-length-v3-1-97ab596a6714@dev.tdt.de>
-In-Reply-To: <20261201-lapbether-length-v3-1-97ab596a6714@dev.tdt.de>
-To: Martin Schiller <ms@dev.tdt.de>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, benquike@gmail.com,
- linux-x25@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Date: Tue, 8 Dec 2026 10:02:19 +0100 (CET)
+From: Martin Schiller <ms@dev.tdt.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org, linux-x25@vger.kernel.org
+Subject: Re: [PATCH net v4 2/2] net/x25: don't call lock_sock() from softirq
+ in x25_kill_by_neigh()
+Organization: TDT AG
+In-Reply-To: <sashiko-outbox-256015@kernel.org>
+References: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
+ <20261207-x25-kill-by-neigh-v4-2-88eea241a0cb@dev.tdt.de>
+ <sashiko-outbox-256015@kernel.org>
+Message-ID: <9ac1b8a8023912c8d53feceb4802072d@dev.tdt.de>
+X-Sender: ms@dev.tdt.de
+User-Agent: Roundcube Webmail/1.3.17
+X-purgate-type: clean
+X-purgate-ID: 151534::1796720540-8D7F407A-459E5C9F/0/0
+X-purgate: clean
 
-Hello:
+On Tue, 08 Dec 2026 09:49:03 +0100, sashiko-bot@kernel.org wrote:
+> Can holding sk->sk_lock.slock across x25_kick(), x25_check_rbuf(), and
+> x25_backlog_rcv() stall softirq RX on the device queue?
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+Not beyond what RX already does. For a socket that is not owned,
+x25_receive_data() runs x25_process_rx_frame() under bh_lock_sock(),
+and x25_process_rx_frame() ends with x25_kick(). So for every frame
+such a socket receives, decoding, reassembly, wakeups and the window
+loop of x25_kick() already run under the socket spinlock.
+x25_backlog_rcv() now holds it for one backlogged frame at a time,
+x25_kick_owned() for one pass of the same window loop, and
+x25_check_rbuf_owned() for a few comparisons unless it has to send an
+RR. RX therefore waits no longer than it does while another CPU
+handles a frame for that socket. On PREEMPT_RT, the waiter sleeps with
+priority inheritance instead of spinning.
 
-On Tue, 1 Dec 2026 12:41:47 +0100 (CET) you wrote:
-> From: Hui Peng <benquike@gmail.com>
-> 
-> lapbeth_rcv() takes the length of the LAPB frame from a 2-byte field in
-> front of it and trims the skb to that length with skb_trim().
-> skb_trim() only works on linear skbs: a nonlinear skb hits the
-> WARN_ON() in __skb_set_length() and is not trimmed at all, so LAPB
-> gets the Ethernet padding as part of the frame. A length field that is
-> larger than the received data is not caught either.
-> 
-> [...]
+> Since x25_kill_sock() only sets X25_KILL_FLAG when sock_owned_by_user(sk)
+> is true, could this serialize only actual wire transmission around
+> x25_transmit_link() (or use a separate lock) instead of holding
+> sk->sk_lock.slock across the entire kick and backlog paths?
 
-Here is the summary with links:
-  - [net,v3] net: wan: lapbether: validate the frame length in lapbeth_rcv()
-    https://git.kernel.org/netdev/net-next/c/7cbea6953a0a
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+x25_send_iframe() and x25_write_internal() also run from the receive
+path and the timers, which already hold the socket spinlock. Locking
+only around the transmission itself would therefore need either a
+separate lock, taken for every frame, also in softirq and in
+x25_kill_sock(), or process-context variants of x25_kick() and of the
+receive state machines. Both are larger changes for hold times that
+are already bounded as above, so I'd keep the socket spinlock.
