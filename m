@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.198.224.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797056418;
-	b=QRA/3HICzoi9QXipCIvu+LlJAQbmUP6lc1WPqrxcNWt0lN+zDy3nyWBhuDwTzx74/ipl
-	 +LFmxNQU20dnOan31V0q1iNfphD3RaErLsADmHnx2QL1Ppx4YrzzN0A9VNb0JRYgyuTQ4
-	 e2LuvkmadJM5dWoyAu60vHUH4xGqESMuHd/9EXpO7hQjoWXwQyRRLy9HDDw52Okp0jVIN
-	 6CLWEhxbPIjTwkrdlMsEkTueYwc9ETvWnkaZc96PsORqzPaswhWJo9lJug3K9DTN7KNWT
-	 V+n7O0Ihkapmpy9hyjUqioUzpjGF/7IteFypNKg2Z9PON7aapk9wk+nduSf3uZO3tbQ==
+	t=1797056822;
+	b=O0JtTQv0t9FT04BTKD85JILXapc5QtolCcPw/+7XgVLUAX1ejOlcou7t5LPt9N42iVle
+	 fAvvMpC58tujbz3mht7TiAfHDZSOkjrCpTJiN3gNAGtc34nzSmaJ/GjgXMjsQ/IlhEefY
+	 BGFkGeKnM8HnheDQ8Go5JMXHYhtqJO5GXGpbNtIVlJuKNJeW/ydw99/EFyL2uCKt4jX5G
+	 S4f2/4+aoBLdFvdQDORmcU6aCZggCSjmpFQGbuHMny1YgyoeVpbxDYEdPLz7lt4eGcTic
+	 U57S71VlRgA7x3bGQh6ERa567q0UwemK3O2LzUp+cdXi+h9EMVzzD5cjrWL8opNaa3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797056418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797056822;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
 	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
 	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
 	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:
-	 X-purgate-type:X-purgate-ID:X-purgate;
-	bh=DfMC+cS6nWkvo96bKJuc5+y8d3WdjOtNeyLa5fL2MDY=;
-	b=dkSLpvTVyya5K8KQ8FcwxjoAOJFO6I1LdoflZyro3PmOUaZb5ZmelTLCStFtEy9tuQ/m
-	 AbPy2hiklDCjzFglyo+8NlTe0IlXwPeh4DEKyeT4QwUBHoipKeclkBMKgC9jQabTE9Ce0
-	 I00htBdWtHUPe3J5Oth0996wNMjW2M4W5wWkvWAxSqYA0heqahOvrI9TTczPLbc9LoMLX
-	 N5FLZS2d9luv9LQb5WCNu4I3w1uYBV3GzSHLhIS+qsFhpAkA6pPGroeaPirbvBqvtv6ds
-	 oCEbhY536jYOwWiB4n7lhYAKI+3v+I8P6OSBH4y+LnsqDaXpk0RWhNNuQqhxf8U6WHA==
+	 X-purgate-type:X-purgate:X-purgate-ID;
+	bh=Gtd5lFmfTvwMtbUcnffT9m39PYGok/D6f8H1rvuMz2w=;
+	b=TnSBHTbO/2iNKHAjbTQYIe8jCwLQNz9/wQ5NDDskfcR18KzI4Q/gyNyhScA5hlL3Dc8k
+	 LkvqsYvDrwCMR6cMXfsfVFEmS1Dw03gwDYnXfdrunRvzcbNjy5koGSWBSLnxEcaFeA63a
+	 Pyc3lahXrTegNCSDQKRMG+Eb5czxOX/+KHtRL5vn+e0dVUpxYfhNUnrDhfbJMhPD07uWr
+	 9qpsEsrK6CrNdVTfNRVuK8GUgIy2V2mWOnNavCYy2jhYRLSJBBM9f2ccqA5U1rEvT9SLA
+	 9blrvJAXCEM3z3Wuv6hqap25cOIzzscvvvev+GwAaL/uIz7dzXB/sMgw1yHhsQZrRtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=dev.tdt.de;
 	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=d2uY6Okt;
-	arc=none smtp.remote-ip=91.198.224.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [91.198.224.70])
+	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=XlHjXG2m;
+	arc=none smtp.remote-ip=194.37.255.70
+Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C362C606A31A;
-	Sat, 12 Dec 2026 06:20:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C362C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68751606A31A;
+	Sat, 12 Dec 2026 06:27:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68751606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=d2uY6Okt
+	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=XlHjXG2m
 Received: from [194.37.255.9] (helo=mxout.expurgate.net)
 	by relay.expurgate.net with smtp (Exim 4.100.2)
 	(envelope-from <prvs=6820b448db=ms@dev.tdt.de>)
-	id 1xcGSm-00000009NPB-3x9N;
-	Sat, 12 Dec 2026 07:20:09 +0100
+	id 1xcGZJ-000000090iD-2LX2;
+	Sat, 12 Dec 2026 07:26:53 +0100
 Received: from [195.243.126.94] (helo=securemail.tdt.de)
 	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:SECP256R1)
 	(Exim 4.100.2)
 	(envelope-from <ms@dev.tdt.de>)
-	id 1xcGSl-00000007OvQ-3LcP;
-	Sat, 12 Dec 2026 07:20:07 +0100
+	id 1xcGZH-00000008O2C-3XuQ;
+	Sat, 12 Dec 2026 07:26:51 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1797056406;
-	bh=DfMC+cS6nWkvo96bKJuc5+y8d3WdjOtNeyLa5fL2MDY=;
+	s=z1-selector1; t=1797056811;
+	bh=Gtd5lFmfTvwMtbUcnffT9m39PYGok/D6f8H1rvuMz2w=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=d2uY6Oktqoz32Rb9gEnlPoQ6uxWXx/a1cldloGRi9Un3FQiLfRBk+33bxOwpgw34F
-	 wiPUQ+Dz7XNVycYhvtO14f1IHs6aadt0nirdyuiacGOsFs3WefqZmK8efRsAxZSW0R
-	 TacbDcJZCscMLpg82aZZHSP7OQKROriCE1GA7xbUpZVFMVD6upqH6HMRAZPCA3SfFC
-	 P2sHeTRmhjZXrIKUnH8tvpaKkv68Bj/FqRB4/J3oPLbWcczavsZgThZV2mRMmiC1Nn
-	 vloPfpq0nXhLXcvfFZ0v8peu5TH9ZXTls3A/19lWKtFyk1aGkD9F5U3zkI9Kg2/a9H
-	 k76pOMVOvxVVw==
+	b=XlHjXG2mJdEuqz2AYIsG4/kzHK+yxMRZZC64Ob77a1PNqe2JgNO4cubBScNbBvdLn
+	 eNDsDUGWxumwFVkxzRO/nd81O7MlBqk/gnDUzeD8nQKMCJ/NzmQmaK/+zXfptLaW0t
+	 /XHpIYz2wGd0xDEXj2bT9pKtAflTLVPth944BZ/cE2n7AvtunB+fVxtKNaxWcVBIiP
+	 +1CcHfx4UT1qjLZ97cNYKwFxQ1V+bLw10MDaCjWsVva6um/FnvWfu980YxM7EHvVQ4
+	 b0+bzTld0H7gkKck59mc1ujVOY0cPXDJTaAkk3DqJH69AuqeE+xSM7QUjZIBGMyrk5
+	 qEwJabFp8zNCw==
 Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id 7D332240041;
-	Sat, 12 Dec 2026 07:20:06 +0100 (CET)
+	by securemail.tdt.de (Postfix) with ESMTP id 1F45F240042;
+	Sat, 12 Dec 2026 07:26:51 +0100 (CET)
 Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id 6B286240040;
-	Sat, 12 Dec 2026 07:20:06 +0100 (CET)
+	by securemail.tdt.de (Postfix) with ESMTP id EFFC0240040;
+	Sat, 12 Dec 2026 07:26:50 +0100 (CET)
 Received: from mail.dev.tdt.de (localhost [IPv6:::1])
-	by mail.dev.tdt.de (Postfix) with ESMTP id 720D82B3F6;
-	Sat, 12 Dec 2026 07:20:05 +0100 (CET)
+	by mail.dev.tdt.de (Postfix) with ESMTP id 7E74C2B3F6;
+	Sat, 12 Dec 2026 07:26:50 +0100 (CET)
 X-Mailing-List: linux-x25@vger.kernel.org
 List-Id: <linux-x25.vger.kernel.org>
 List-Post: <mailto:linux-x25@vger.kernel.org>
@@ -75,62 +75,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Date: Sat, 12 Dec 2026 07:20:05 +0100 (CET)
+Date: Sat, 12 Dec 2026 07:26:50 +0100 (CET)
 From: Martin Schiller <ms@dev.tdt.de>
-To: Jaeyeong Lee <lee@jaeyeong.cc>
-Cc: "David S.Miller" <davem@davemloft.net>,
+To: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, linux-x25@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net] net: x25: serialize route updates with device
- teardown
+	Simon Horman <horms@kernel.org>, Lin Ma <linma@zju.edu.cn>,
+	Duoming Zhou <duoming@zju.edu.cn>,
+	Xiyu Yang <xiyuyang19@fudan.edu.cn>, Xin Tan <tanxin.ctf@gmail.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-x25@vger.kernel.org, netdev@vger.kernel.org,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Shuai Liu <847807867@qq.com>,
+	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
+	syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com,
+	syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com,
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH net v4 1/2] net/x25: re-check x25->neighbour after
+ re-acquiring the socket lock
 Organization: TDT AG
-In-Reply-To: <179664974081.59020.2605713911817216042@jaeyeong.cc>
-References: <179664974081.59020.2605713911817216042@jaeyeong.cc>
-Message-ID: <2b7da9d0c3c732a8ba5bc0c7a275b1ff@dev.tdt.de>
+In-Reply-To: <20261207-x25-kill-by-neigh-v4-1-88eea241a0cb@dev.tdt.de>
+References: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
+ <20261207-x25-kill-by-neigh-v4-1-88eea241a0cb@dev.tdt.de>
+Message-ID: <b03dd5fead543ec4b7ca789cbda0570e@dev.tdt.de>
 X-Sender: ms@dev.tdt.de
 User-Agent: Roundcube Webmail/1.3.17
 X-purgate-type: clean
-X-purgate-ID: 151534::1797056408-0AE09EF4-C7C58B79/0/0
 X-purgate: clean
+X-purgate-ID: 151534::1797056812-724FE01D-F6253BED/0/0
 
-On Mon, 7 Dec 2026 14:22:27 +0100, Jaeyeong Lee wrote:
-> Hold RTNL across device lookup and route update so NETDEV_DOWN cannot
-> pass the check before insertion.  Also remove routes on
-> NETDEV_PRE_TYPE_CHANGE and NETDEV_UNREGISTER as a final teardown
-> safeguard.
+The netdev AI review [1] asks whether this sentence in the commit
+message holds for every path that clears x25->neighbour:
 
-Thanks. Removing the routes on NETDEV_PRE_TYPE_CHANGE is more than a
-safeguard: unregister_hdlc_device() detaches the protocol, which sends
-NETDEV_PRE_TYPE_CHANGE and makes the device ARPHRD_RAWHDLC, before
-unregister_netdevice() takes it down. If an HDLC driver removes an
-interface that is still up, x25_device_event() ignores the NETDEV_DOWN
-and NETDEV_UNREGISTER that follow, as the device is no longer
-ARPHRD_X25. Without this patch, the routes would then outlive the
-device.
+> Fragments already queued by x25_output() have been purged by
+> x25_disconnect() at that point.
 
-The netdev AI review of this patch [1] points out that the entries for
-forwarded calls have the same problem. x25_forward_call() stores the
-incoming and the outgoing device without a reference, and
-x25_clear_forward_by_dev() only runs from x25_kill_by_neigh(), which on
-NETDEV_DOWN runs before the routes are removed. A call request that is
-forwarded after this cleanup, but before the routes are gone, adds an
-entry that outlives the device. Every entry of an HDLC interface that
-is removed while up outlives it as well, as x25_kill_by_neigh() never
-runs for it. That is pre-existing and doesn't need to hold up this
-patch. Would you like to send a separate fix for it? Otherwise I'll
-take care of it.
+It holds for x25_disconnect(), but not for the error path of
+x25_connect(). x25_wait_for_connection_establishment() checks for a
+pending signal before it checks for TCP_ESTABLISHED, so a blocking
+connect() can return -ERESTARTSYS after CALL ACCEPTED has arrived. Its
+error path then sets x25->neighbour to NULL without purging the write
+queue. A thread that is waiting for memory in x25_output() at that
+moment fails with -ENOTCONN with this patch, but the fragments it has
+already queued stay on the write queue until the socket is closed and
+x25_disconnect() frees them. Nothing transmits them in the meantime,
+as x25_kick() only sends in X25_STATE_3 and the error path has set
+X25_STATE_0.
 
-I tested the patch on top of my pending x25_kill_by_neigh() series
-[2]. My X.25 tests, which set up calls between two lapbether devices
-on a veth pair, pass with lockdep and without warnings. They add their
-routes with SIOCADDRT and include "ip link set lapb0 down".
+That error path has a bigger, pre-existing problem: it drops a call
+that the peer has already accepted without sending a CLEAR REQUEST.
+As sk_state stays TCP_ESTABLISHED, the next connect() even takes the
+call as established and returns 0. I'll fix that separately, and the
+leftover fragments with it. This patch only keeps the threads that
+wait in x25_sendmsg(), x25_output() and x25_recvmsg() from
+dereferencing the NULL neighbour.
 
-[1] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179664974081.59020.2605713911817216042%40jaeyeong.cc
-[2] https://lore.kernel.org/all/20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de/
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Acked-by: Martin Schiller <ms@dev.tdt.de>
+[1] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-x25-kill-by-neigh-v4-0-88eea241a0cb%40dev.tdt.de
