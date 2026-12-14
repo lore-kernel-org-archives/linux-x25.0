@@ -1,49 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129013;
-	b=HiGYxPchIoksJA1HR5mE+xKL59+bcrfWkb442JlMJ/Kicah0tqN8kUktPg4vabGuMRWX
-	 UbwmmjbubF+626wurxHaD5RLVmvRdKLlzeA/TUhnM11zNd/jtKrtfmxzIFKpk76K6fXIZ
-	 o1PS2LsYeV1P8swmkXb9UEpYd88MzqHqUGXmFM2DudqHlvMxqnrdHjJeS3vOB9IyJJaDb
-	 cg8wtc2VSSU5l/N1ZvAbohKCtofYJDwz4+Axp6R+MlY6bXinq1JvHOgXH2Yi6pMBu13eF
-	 mk+xHoUZkFk9yk6hiWycCk7k9vssQhp4ztyEVVYyyBljsYGCvWUrlrxk7rVzljiVG1g==
+	t=1797242040;
+	b=SQylWImJ42766rlyO5d7oduYqIWQpLvljCaGN/n0Dwaa2Dm6kATo27vj/m8xi/zWMZgm
+	 9d6Lq7ulZfrZ8gzPpmEanhKaYUHUgjdnQrRX0IIF58ZVLdVZdGMIyt70Jld0MNXcHUEVk
+	 1NwJBfbe1kUgQ6fShPezTrACX7N+0RszbxkBN1+82wLb2ri2K1ZOkdR+Wc4yPgrQ9lzIV
+	 M5PSJqECwEKeq97L+bmtE2Z3e1jDY5WWbR9uoZE/HPSo8k1ttcpHGNgL8wJ7utkAG+l6v
+	 gHHfFlFKc1xW2vf/h9CX4BOvh5TS8VyOMoW8eCuiEFBToGa9l+2nft8XnGUwtlFqu2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129013;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=IzTHunyuJ5zTl1kdI3IEmHytc0KETEIth0YvxArgzlA=;
-	b=H9bdnxCtXseB5ddpIguVDJf+4InYPue5GyWy4997iOrmg6Z5Ge52Nc1KXHPIIbtS3zYv
-	 4FM4DznYGrjINsiGGyJZIXznR3KD3xLmJXp9RWkidp7QS5SRalub8+PYsmo7g5H92NpDv
-	 bpe27Yj/6eAnddyayHf+I4MR+uVGJyt/428LMdjIRDPhrWdxZy2xTNB3DkJxZ2t3t/KdU
-	 2R3VU/8qdEBvc7SDzUD8zj/wATe+wvi06VdxfPqgvoBOMHUaIhw7/6c9dQInq/IaAGIvU
-	 PHqYgUnZXGTO+0mAAN+07FqPIzrJbETMn92HFWEjjJtxDNU7Wm9QYxpFSglinnXj2cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242040;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
+	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Level:X-Spam-Checker-Version:
+	 X-purgate:X-purgate-type:X-purgate-ID;
+	bh=k/xL7J5I625ce1r+siJny5ANXqZU9Q4KNWWME5y3Boo=;
+	b=RXuO4A1uMHup6Ug7sXjsiUnxjI/EXIfy1Efh3OLcX8A6YNa0Yl8B7qG9bY1mOcwra3xy
+	 KsIoYfnTn86DTd0gZyzAomQaA4DT6aooPhtkMwIP8+OA/Sl21zWYWOGoTMN6U7cFkwZjE
+	 bfR92okFm52/3r4D7c5ziSCsYdQGqdHxAsCcKJWR1pP0IstjuZqUhOs+qiIKNFzhT29JV
+	 7a0lWgWK5kdkUcG4Zbb2pEDdHDS6DU4EUHbWC+SddXRbeb8aTwhLHM2frPxU1NaGOF/b4
+	 A8QoU09gQddBdIpE4pvQ1MBSkA6MxIbiIeSNGdDAceYooRiVuPSSjPWBtfjWvTAQGXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LUo+Iqsy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=dev.tdt.de;
+	spf=pass smtp.mailfrom=dev.tdt.de;
+	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=I37nAexZ;
+	arc=none smtp.remote-ip=194.37.255.70
+Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D118F606A334;
-	Sun, 13 Dec 2026 02:30:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD37606A31D;
+	Mon, 14 Dec 2026 09:53:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AD37606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LUo+Iqsy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65E1C1F00936;
-	Sun, 13 Dec 2026 02:30:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797129013;
-	bh=IzTHunyuJ5zTl1kdI3IEmHytc0KETEIth0YvxArgzlA=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=LUo+IqsyFzK0JR0QqUM2AINb/h8SYS0xSTiK/BYzLN/8ckxr9WzrnOOZh+XEuOLdH
-	 gTCSqAWZ3L1tI8u26FvOQ6m4TcRzn/WoiwzeDGYKoRbZCoH6gTgTpzYlTckMZDie2c
-	 9LN3wxd2Dt6ZaWw3/9jocvIV3WyrDvI93o4F/Zx/hEqVq69EDRcS/dJ6wM5v3gb/QH
-	 rF9Xfp3Ab1p5yb/9pEpwRxaUChu7U31IP23oZK5lGqXYAU71x+OGkp8++V6AFAU6Xy
-	 3H0hjJnk7eUbvddHFTrxGFEx2ea4b/0nvKinEOx+D8+0Gk8L/OM/fDgEGdbjvDZRdU
-	 Ok/gLOHkrONmg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BDF3808236;
-	Sun, 13 Dec 2026 02:30:13 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=I37nAexZ
+Received: from [194.37.255.9] (helo=mxout.expurgate.net)
+	by relay.expurgate.net with smtp (Exim 4.100.2)
+	(envelope-from <prvs=68227c712f=ms@dev.tdt.de>)
+	id 1xd2kg-000000003SK-485s;
+	Mon, 14 Dec 2026 10:53:50 +0100
+Received: from [195.243.126.94] (helo=securemail.tdt.de)
+	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:SECP256R1)
+	(Exim 4.100.2)
+	(envelope-from <ms@dev.tdt.de>)
+	id 1xd2kf-0000000GI4G-2uF8;
+	Mon, 14 Dec 2026 10:53:49 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
+	s=z1-selector1; t=1797242029;
+	bh=k/xL7J5I625ce1r+siJny5ANXqZU9Q4KNWWME5y3Boo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=I37nAexZfV499kPohcMnw7QmsI25UTUagogZlBMRySbyfTsaQLJvEZFFoyxz7EP5f
+	 C99uwYMVYRPybAPW2HTbXegDw1pD9FLXBLcbmKLlrR4uifthWlw6IBUmLMn80YTUoy
+	 tVD05L8pl4yAptDmRwggLzwBWeblHW8j3Rh1sfLsXF+rsrti0jaYo9eFpbaLUxkQKj
+	 0eO+BxO1lS2/3kgySFOT016YJ2PN75dKNxgFMEgycAdgRSZw+VYczP5yPlpyfIXx+6
+	 nJRGdSlr54s6vU4s75v3O+NMocVATgQN16tPFJsvyMQbESPs0oDxtBAOQ+00ktabh/
+	 Xj6BWrlovmYFg==
+Received: from securemail.tdt.de (localhost [127.0.0.1])
+	by securemail.tdt.de (Postfix) with ESMTP id 0952A240041;
+	Mon, 14 Dec 2026 10:53:49 +0100 (CET)
+Received: from mail.dev.tdt.de (unknown [10.2.4.42])
+	by securemail.tdt.de (Postfix) with ESMTP id F0738240040;
+	Mon, 14 Dec 2026 10:53:48 +0100 (CET)
+Received: from mail.dev.tdt.de (localhost [IPv6:::1])
+	by mail.dev.tdt.de (Postfix) with ESMTP id 8C83E20C71;
+	Mon, 14 Dec 2026 10:53:48 +0100 (CET)
 X-Mailing-List: linux-x25@vger.kernel.org
 List-Id: <linux-x25.vger.kernel.org>
 List-Post: <mailto:linux-x25@vger.kernel.org>
@@ -53,51 +73,31 @@ List-Unsubscribe: <mailto:linux-x25+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-x25+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v4 0/2] net/x25: don't call lock_sock() from softirq
- in
- x25_kill_by_neigh()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179712901189.1592911.1786421362902284729.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 02:30:11 +0000
-References: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
-In-Reply-To: <20261207-x25-kill-by-neigh-v4-0-88eea241a0cb@dev.tdt.de>
-To: Martin Schiller <ms@dev.tdt.de>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, linma@zju.edu.cn,
- duoming@zju.edu.cn, xiyuyang19@fudan.edu.cn, tanxin.ctf@gmail.com,
- bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
- linux-x25@vger.kernel.org, netdev@vger.kernel.org,
- ngocthang2710.1999@gmail.com, 847807867@qq.com, krystianmkaniewski@gmail.com,
- syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com,
- syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com,
- linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 10:53:48 +0100 (CET)
+From: Martin Schiller <ms@dev.tdt.de>
+To: syzbot <syzbot+6f96d78f2147721f0005@syzkaller.appspotmail.com>
+Cc: davem@davemloft.net, duoming@zju.edu.cn, edumazet@kernel.org,
+	horms@kernel.org, kuba@kernel.org, linma@zju.edu.cn,
+	linux-kernel@vger.kernel.org, linux-x25@vger.kernel.org,
+	netdev@vger.kernel.org, pabeni@redhat.com,
+	syzkaller-bugs@googlegroups.com, willemb@google.com
+Subject: Re: [syzbot] [x25?] inconsistent lock state in
+ __serial8250_console_fifo_write
+Organization: TDT AG
+In-Reply-To: <6b1d3582.52e61036.2cb50a.0012.GAE@google.com>
+References: <6b1d3582.52e61036.2cb50a.0012.GAE@google.com>
+Message-ID: <209874c358f664297872877a9d720bb0@dev.tdt.de>
+X-Sender: ms@dev.tdt.de
+User-Agent: Roundcube Webmail/1.3.17
+X-Spam-Level: *
+X-purgate: clean
+X-purgate-type: clean
+X-purgate-ID: 151534::1797242030-B19E507A-0123B21B/0/0
 
-Hello:
+#syz fix: net/x25: don't call lock_sock() from softirq in x25_kill_by_neigh()
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Mon, 7 Dec 2026 09:48:37 +0100 (CET) you wrote:
-> x25_kill_by_neigh() takes lock_sock() on all sockets of a neighbour,
-> but it also runs in softirq context when the link layer reports a
-> disconnect or the peer restarts the link. syzbot hits this on mainline,
-> net, net-next and the LTS trees. A plain "ip link set lapb0 down" with a
-> connected peer is enough: LAPB sends a DISC, and the peer clears its
-> calls from softirq.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net,v4,1/2] net/x25: re-check x25->neighbour after re-acquiring the socket lock
-    https://git.kernel.org/netdev/net-next/c/0d1ae3bc2881
-  - [net,v4,2/2] net/x25: don't call lock_sock() from softirq in x25_kill_by_neigh()
-    https://git.kernel.org/netdev/net-next/c/f984d2536148
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+The report is about lock_sock() in x25_kill_by_neigh() from softirq,
+which f984d2536148 in net-next fixes:
+https://git.kernel.org/netdev/net-next/c/f984d2536148
